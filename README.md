@@ -45,6 +45,22 @@ The planned structure follows the companion programme, [Combinatorial Structure 
 | `references/` | Literature and research provenance |
 | `research-log/` | Development history and revisions |
 
+## Current working research notes
+
+These notes incorporate the two initial research reviews and subsequent independent checks. All are working drafts; elementary deductions, established benchmarks and computational results are distinguished from unresolved questions and claims of novelty.
+
+| Note | Focus | Status |
+| --- | --- | --- |
+| [FND-001](foundations/FND-001-polynomial-time-reductions/README.md) | The category of polynomial-time reductions | Working foundation |
+| [NR-001](negative-results/NR-001-computable-monotones/README.md) | Computability limitations of monotone invariants | Working draft; Rice-type argument |
+| [NR-002](negative-results/NR-002-complementation-symmetry/README.md) | Complementation symmetry and categorical definability | Working draft |
+| [R-001](results/R-001-products-and-decidability/README.md) | Categorical products and decidability | Working draft; unconditional necessary condition |
+| [NR-003](negative-results/NR-003-security-quantifiers/README.md) | Loss of security quantifiers under categorical abstraction | Working draft; concrete-security benchmark |
+| [R-002](results/R-002-affine-reductions/README.md) | Affine reduction orders and hyperplane reconstruction | Working draft; tested through five variables, with reproducible code |
+| [NR-004](negative-results/NR-004-sparse-expansions/README.md) | Sparsity does not preserve generic computational hardness | Working draft; idealised oracle counterexample |
+
+The affine laboratory currently distinguishes all 382 five-variable input-affine classes by their hyperplane-restriction profiles (350 period-free classes). This is a finite computational result, not a proof of the general reconstruction conjecture. The verification program is included with R-002.
+
 ## Research note structure
 
 Each substantive note should explain the mathematical thought, not just the end result:
@@ -57,6 +73,6 @@ Substantive papers should eventually include self-contained LaTeX source, a comp
 
 ## Status
 
-Founding prospectus; research directions are provisional. No cryptographic hardness assumption is asserted as proved or disproved. Corrections, alternative proofs and counterexamples are welcome through GitHub issues.
+Active research programme; seven working notes, an initial computational result, and provisional research directions. No cryptographic hardness assumption is asserted as proved or disproved. Corrections, alternative proofs and counterexamples are welcome through GitHub issues.
 
 Please cite individual notes and their specific revisions or tagged releases. Formal licensing is pending.
