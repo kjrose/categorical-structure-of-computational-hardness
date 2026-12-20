@@ -1,77 +1,86 @@
 # Research Roadmap
 
-Status: founding prospectus, 2026-12-19. The items below are proposed notes and questions, not established new results.
+**Status:** Active working programme, updated 2026-12-19 following two independent research-review passes and an independent computational check. All notes are working drafts, not claims of novelty or peer review.
 
-## Programme I — What is a computational transformation?
+## 1. The question and its constraints
 
-**FND-001 (planned): Problems and resource-bounded morphisms.**
+Can independently motivated structural properties of computational transformations produce useful obstructions to efficient computation? The category Red of unrestricted polynomial-time many-one reductions is the calibration model, not the only category under consideration.
 
-Start with decision languages over a fixed alphabet and morphisms given by polynomial-time many-one reductions: a map f from A to B must satisfy x in A iff f(x) in B. Identity and composition give the elementary categorical model. Compare the resulting reachability preorder with richer categories that retain the reductions themselves.
+The review established three useful limitations: mutual reducibility collapses monotones; a Rice-type argument rules out total computable nonconstant monotones from arbitrary NP-verifier descriptions; complementation makes acceptance polarity invisible in bare Red. These statements constrain the proposed methods. They do not establish that another mathematically meaningful characterisation cannot yield a new proof technique.
 
-Next consider search and promise problems, randomized reductions, oracle reductions, circuits and families indexed by input length or security parameter. Specify domains, representations, uniformity, composition and resource bookkeeping in every case.
+The numbering below replaces the provisional identifiers in the founding prospectus. Subsequent notes should preserve these assigned IDs.
 
-**CN-001 (planned): Reductions, categories and preorders.** Definitions, worked examples, morphism direction, universal properties, and the difference between a category and its reachability preorder.
+## 2. Notes now available
 
-**NR-001 (candidate): Forgetting too much.** Examine whether passing to the reachability preorder or quotienting by mutual reducibility removes precisely the information needed to distinguish algorithmic or cryptographic behaviour. This is a proposed negative-result note, not a priority claim.
+| Note | Research content |
+| --- | --- |
+| [FND-001](foundations/FND-001-polynomial-time-reductions/README.md) | Red, degree collapse, hom-structure and calibration |
+| [NR-001](negative-results/NR-001-computable-monotones/README.md) | Monotones, reduction-closed classes, and the Rice-type obstruction |
+| [NR-002](negative-results/NR-002-complementation-symmetry/README.md) | Complementation, intrinsic definability, and bounded existential projection |
+| [R-001](results/R-001-products-and-decidability/README.md) | Product existence implies decidability; conditional strengthening under joint honesty |
+| [NR-003](negative-results/NR-003-security-quantifiers/README.md) | Pointwise supremum failure; resource-indexed security guarantees |
+| [R-002](results/R-002-affine-reductions/README.md) | Affine reductions, essential dimension, restriction shadows and reconstructed decks through five variables |
+| [NR-004](negative-results/NR-004-sparse-expansions/README.md) | Sparse idealised oracle relations can encode substantial computational information |
 
-## Programme II — What does one-wayness mean structurally?
+The preliminary [foundations memorandum](foundations/README.md) preserves the original motivation. The seven numbered notes supersede its provisional plan as a current index.
 
-**FND-002 (planned): Efficient maps and inversion.**
+### Review provenance and limitations
 
-Compare a category of all relevant maps with resource-bounded subcategories. For a family of efficiently computable bijections, an inverse exists mathematically; the question is whether it is available in a specified computational model. For non-injective functions, inversion must be formulated as finding a preimage, not as a two-sided categorical inverse.
+The first review identified existing work on categorical complexity, search reductions, descriptive complexity, composable security and structural obstruction theories. The second review corrected several overstatements: hom-set cardinality requires nontrivial objects, failure of an obvious product construction does not preclude other products, and categorical arguments are not automatically relativizing.
 
-Worst-case invertibility is not the same as cryptographic one-wayness. Introduce security parameters, sampling distributions, uniform/nonuniform adversaries, negligible probabilities, and randomized algorithms before making a cryptographic claim.
+Subsequent independent analysis corrected the honesty hypothesis for product projections, derived the unconditional decidability theorem, found a sparse-relation counterexample, reproduced the four-variable reconstruction experiment and extended it to five variables. It also identified the distinction between unnormalised nonlinearity and normalized correlation, and between behavioural equivariance and the actual oracle interface.
 
-**CN-002 (planned): Average-case hardness and security games.** Distinguish preimage, second-preimage and collision resistance; distinguish one-way functions from one-way permutations.
+These corrections are incorporated in the notes. The private review memoranda are not public papers; their bibliographic leads still need checking against the original publications.
 
-**NR-002 (candidate): Non-invertibility is not one-wayness.** Use elementary many-to-one maps with efficient preimage and collision algorithms as a sanity check against purely algebraic or categorical characterizations. Determine what extra structure a security-aware formulation requires.
+## 3. Near-term priorities
 
-## Programme III — Definability and expressive power
+### A. Finite affine laboratory (highest experimental priority)
 
-**FND-003 (planned): Interpretations and computational reductions.**
+- **Q-B2 (hyperplane reconstruction):** Does the hyperplane deck determine a period-free Boolean function up to input-affine equivalence in all dimensions? The computation in R-002 establishes the claim through five variables (350 period-free classes; all 382 classes have distinct decks at dimension five). This is not a proof for higher dimensions.
+- Test dimension six using canonical representatives, orbit methods, targeted families and reproducible counterexample search rather than enumerating all truth tables.
+- **Q-B3 (restriction shadows):** Seek independently evaluable invariants that distinguish cross-dimensional non-reducibility. Establish precisely what the deck captures versus the full set of restriction-quotient classes.
+- **Q-B4 (order structure):** Determine whether essential dimension defines a genuine rank function on the period-free poset and which classes of invariants are monotone. Distinguish strict monotonicity from gradedness in the cover-relation sense.
+- Check Lehtonen's clone-subfunction orders, affine-equivalence classification and reconstruction literature before any novelty claim.
 
-Study finite structures, encodings, definable interpretations, and the relation between logical expressibility and efficient transformations. Compare first-order interpretations, extensions of the logic, and general polynomial-time reductions. State exactly which structure and ordering assumptions are available.
+### B. Categorical structure and computability
 
-**CN-003 (planned): Finite model theory and descriptive complexity.** Review relevant capture and separation results, with hypotheses and examples.
+- **Q-P1 (products):** Characterise decidable languages admitting self-products. If a self-product exists, its paired map has image the membership-agreement relation; does joint honesty follow, or is there a counterexample?
+- **Q-A (rigidity):** Classify equivalences of Red and Red°. Determine how much of language and algorithm structure is recoverable from endomorphism monoids and distinguish categorical definability from a decision procedure.
+- **FND-002 (planned):** Search and promise problems, witness relations, and a benchmark dictionary for worst-case inversion. Check exact hypotheses of worst-case one-wayness and p-isomorphism results; do not confuse them with average-case cryptographic security.
 
-**NR-003 (candidate): Restricted maps versus unrestricted algorithms.** If a problem has no reduction of a certain definable form, what is actually ruled out? Identify counterexamples to unjustified transfers from restricted morphism classes to general polynomial-time algorithms.
+### C. Resource-indexed cryptographic security
 
-## Programme IV — Invariants, obstructions and transport
+- **Q-S1:** Define a category of security games with explicit resource-indexed advantage bounds. Verify identity and composition; prove which operations preserve negligibility. The quantifier result in NR-003 is a design constraint rather than a completed enriched-category construction.
+- Compare concrete security, black-box and non-black-box reductions, and categorical composability. Start with toy games and known benchmarks before studying assumptions.
+- Planned follow-up: formalize search, worst-case and average-case inversion, preimage versus collision resistance, and keyed families separately.
 
-**Q-001:** Is there an effectively computable invariant of problems that is nontrivial and monotone under a specified resource-bounded morphism class?
+### D. Model theory, definability and generic computation
 
-A candidate monotone I with A → B implying I(A) ≤ I(B) could obstruct a reduction A → B by exhibiting I(A) > I(B). The burden is proving monotonicity for the full stated class, showing nontriviality, and identifying the exact consequence of absence of a reduction. A monotone restricted to a subclass of morphisms does not automatically imply an unrestricted lower bound.
+- **Q-M4:** Investigate computation over structured expansions of a generic cyclic group. The sparsity-only hypothesis fails (NR-004); consider resource-bounded, definable or operationally constrained expansions, and distinguish random from adversarially chosen relations.
+- **Q-M5:** Establish which interpretations between structures preserve the relevant resource bounds. No transfer to general polynomial-time algorithms without a bridging theorem.
+- **Q-F:** Compare behavioural equivariance, trace-level equivariance, pointer-only oracle interfaces and random-label models. Review existing generic-group models and their actual lower-bound proofs; naturality alone is not a lower bound.
+- **FND-003 (planned):** Logical interpretations, counting-width benchmarks, descriptive complexity and explicit resource models. Read game comonads and CSP polymorphism methods as examples of successful restricted obstructions.
 
-**Q-002:** Can additional structure on algorithms or reductions retain quantitative information lost by the mere existence of morphisms?
+## 4. Background course notes (planned)
 
-**Q-003:** Can logical interpretations or definable invariants be transported between categories in a way that preserves meaningful resource bounds?
+| ID | Scope |
+| --- | --- |
+| CN-001 | Categories, reductions, degrees, p-isomorphisms and structural complexity |
+| CN-002 | Worst-case inversion, honesty and standard one-wayness notions |
+| CN-003 | Average-case complexity, security games and concrete resource bounds |
+| CN-004 | Finite model theory, interpretations and descriptive complexity |
+| CN-005 | CSP and promise CSP, polymorphisms, minions and transfer theorems |
+| CN-006 | Relativization, natural proofs, algebrization and black-box barriers |
+| CN-007 | Boolean functions over finite fields, affine equivalence, Walsh transforms and reconstruction |
 
-**Q-004:** Can a categorical formulation of security distinguish worst-case inversion, average-case inversion, collision finding, and adversarial composition without simply restating each original security definition?
+Background notes should explain known mathematics rather than claim originality.
 
-These are research questions, not formal conjectures. Promote an item to the conjecture index only after definitions, quantifiers, assumptions and plausible tests have been specified.
+## 5. Literature priorities
 
-## Programme V — Cryptographic case studies
+Useful verified starting points include Pauly on multivalued reductions, [Hadek–Jakl–Opršal on categorical CSP](https://arxiv.org/abs/2503.10353), [Krokhin et al. on topology and adjunction in promise CSP](https://arxiv.org/abs/2003.11351), and [Montgomery–Patranabis on monoid actions in cryptography](https://eprint.iacr.org/2024/236). Other leads include Blass, Basu–Isik, Broadbent–Karvonen, Bellare, Lehtonen, the concrete-security literature, and the generic-group and finite-model-theory literatures. Read originals and verify exact scope before asserting overlap or novelty.
 
-Begin with toy finite examples for counterexamples and pedagogical checks, then parameterized families. Classical case studies may include one-way functions, hash families, trapdoor permutations, discrete logarithm, factoring and lattice-based assumptions, with appropriate distinction between decision, search, worst-case, average-case and security-game formulations.
+## 6. Programme conventions
 
-For each primitive:
+Motivation → hypothesis → formalisation → proof or counterexample → explanation → surviving results → open questions.
 
-1. State the mathematical construction separately from its security assumption.
-2. Identify known reductions and their exact direction, overhead, probabilities and adversary models.
-3. Identify the categorical and model-theoretic structure that might matter.
-4. Test candidate invariants against easy examples and known equivalences.
-5. If a separation is obtained, state the restricted model and whether it has consequences for a standard assumption.
-
-No attack or general hardness result is presumed.
-
-## Literature and barriers
-
-Before claiming novelty, compare the programme with categorical complexity, categorical cryptographic security and composability, finite model theory/descriptive complexity, proof complexity, algebraic complexity, structural complexity and existing lower-bound methods.
-
-Explicitly test whether proposed unrestricted lower-bound arguments encounter relativization, natural-proofs or algebrization barriers where applicable. Do not invoke a barrier without specifying its hypothesis and how the argument fits it.
-
-## Research conventions
-
-Use the same structure as the companion research repository: motivation, hypothesis, formalization, proof or counterexample, explanation of the mechanism, surviving results, open questions. Record discarded approaches and why they failed. Benchmark established results before attempting new results. Mark all unreviewed notes as working drafts.
-
-A small precise theorem or counterexample is a better first contribution than a sweeping conjecture with no clear test.
+Preserve failed approaches and corrections. Label assumptions, models and sources. Reproduce benchmarks before claiming a new theorem. Substantive research notes should eventually receive self-contained LaTeX source and compiled PDFs after review; the present Markdown notes are review drafts. No general hardness conjecture has been established or refuted.
