@@ -14,6 +14,8 @@ Polynomial-time reductions suggest a starting point: objects represent problems,
 
 Cryptography gives this question a particularly concrete form. An efficiently computable function may be difficult to invert, even though preimages exist. A hash function can be many-to-one without being collision resistant. A trapdoor changes which transformations are available to an algorithm. The distinction between mathematical existence and efficient, uniform, probabilistic computation is fundamental.
 
+The original motivation was a now-lost paper on hash functions as morphisms in a computationally restricted category. Probability was essential to the proposed treatment of adversaries; a central aim was to transfer security between hashes whose resource-aware diagrams matched. The [reconstructed motivating note](cryptographic-primitives/README.md) develops this intuition, gives a baseline security-equivalence proposition and explains where ordinary diagram matching fails.
+
 ## Research directions
 
 - **Foundations:** categories of problems, algorithms and reductions; resource bounds; uniformity; relationships between different notions of reduction.
@@ -27,6 +29,7 @@ The long-term ambition is to develop methods capable of informing the study of c
 
 ## Start here
 
+- [Hash functions as morphisms](cryptographic-primitives/README.md) — the original motivation, probabilistic morphisms and security equivalence; begin here for the intuition.
 - [Research roadmap](ROADMAP.md) — the initial progression of questions, from definitions and benchmarks to candidate obstruction arguments.
 - [Reader's guide](READING-GUIDE.md) — a guided route through the project, to be adapted as notes appear.
 
