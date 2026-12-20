@@ -8,13 +8,17 @@ This research programme began with a paper on elliptic-curve-based hash function
 
 The original approach was more specific than a representation in Set. I tried to define a category whose admissible morphisms were computationally restricted, and I found that probability had to enter the construction: deterministic polynomial time alone was not an adequate model for adversaries. The original formulation did not work as well as I wanted.
 
-A second motivating idea was to establish the security equivalence of different hash functions by identifying equivalent diagrams in this resource-aware category. Could a proof about one primitive be transferred to another by showing that the relevant diagram matched? This is a recollection of the original objective, not a claim that the lost paper established the results below.
+A second motivating idea was to establish the security equivalence of different hash functions, including constructions over different elliptic curves and different algebraic groups, by identifying equivalent diagrams in this resource-aware category. Could a proof about one primitive be transferred to another by showing that the relevant diagram matched? This is a recollection of the original objective, not a claim that the lost paper established the results below.
+
+I then tried to extend this approach to the components of symmetric cryptography and more general hash constructions. Could we describe their composition through admissible morphisms, identify a small structural change that made a secure construction insecure, and explain what mathematical mechanism distinguished the two? That was the route by which this line of research led me deeper into computational complexity theory. The ambition was to explain why cryptographic constructions work, not simply to reproduce existing hardness assumptions in categorical language.
 
 The question was not merely whether a hash function could be drawn as an arrow. Almost any function can be. The interesting question was whether the properties of the arrow, the objects it connects, and the allowed constructions on those objects could tell us something about the difficulty of going in the opposite direction.
 
 This note reconstructs that intuition in modern cryptographic language. It is intended as the entrance to the broader programme, not as a claim that category theory alone proves cryptographic hardness.
 
 For a concrete worked example of the original cryptographic application, read [Elliptic-curve hashes: kernel witnesses and security equivalence](ECC-HASH-BENCHMARK.md). It examines a discrete-logarithm-based compression function, relates its three security games to ECDLP, and contrasts a genuine efficient diagram equivalence with an abstract group-theoretic isomorphism that conceals a hard witness. This is a reconstructed benchmark, not a claim to have recovered the exact hash construction from the course paper.
+
+For the broader direction that emerged from the original paper, read [Structural security: equivalence, composition, and perturbation](STRUCTURAL-SECURITY.md). It develops cross-group witness transfer, controlled changes to cryptographic constructions and security experiments, and an explicit Feistel-round example. It also identifies the constraints needed before structural statements can become complexity-theoretic claims.
 
 ## 1. The distinction that matters
 
