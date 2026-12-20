@@ -6,6 +6,10 @@
 
 This research programme began with a paper I wrote many years ago, which I no longer have. I was trying to represent hash functions as morphisms in categories and understand under what structural and computational hypotheses such morphisms could be one-way.
 
+The original approach was more specific than a representation in Set. I tried to define a category whose admissible morphisms were computationally restricted, and I found that probability had to enter the construction: deterministic polynomial time alone was not an adequate model for adversaries. The original formulation did not work as well as I wanted.
+
+A second motivating idea was to establish the security equivalence of different hash functions by identifying equivalent diagrams in this resource-aware category. Could a proof about one primitive be transferred to another by showing that the relevant diagram matched? This is a recollection of the original objective, not a claim that the lost paper established the results below.
+
 The question was not merely whether a hash function could be drawn as an arrow. Almost any function can be. The interesting question was whether the properties of the arrow, the objects it connects, and the allowed constructions on those objects could tell us something about the difficulty of going in the opposite direction.
 
 This note reconstructs that intuition in modern cryptographic language. It is intended as the entrance to the broader programme, not as a claim that category theory alone proves cryptographic hardness.
@@ -105,6 +109,55 @@ This simple example gives the proposal some teeth. Diagram chasing identifies a 
 An arbitrary commuting square does **not** establish a preimage reduction: the inversion challenge must be transported with the correct distribution, and a returned witness must be lifted or decoded efficiently with adequate success probability.
 
 Efficient isomorphisms with matching transported challenge distributions give another baseline: they preserve the corresponding search security in both directions.
+
+### 5.1 A resource-aware category: what probability changes
+
+An elementary candidate for the underlying category has objects that are uniformly represented families of finite spaces $X_\lambda$ with polynomially bounded encodings, and morphisms $X\to Y$ given by uniform probabilistic polynomial-time (PPT) algorithms inducing distributions on valid outputs in $Y_\lambda$. The simplest equality identifies algorithms with the same output distributions for every index and valid input. Composition is stochastic-kernel composition, implementable with fresh random coins; identity is deterministic and composition preserves polynomial time in this setting.
+
+BPP is the familiar bounded-error *decision* class; for the search games here we need PPT algorithms and their actual success probabilities rather than a Boolean BPP language. This distinction is important even though the historical motivation was the move from P to BPP. We do not assert that P differs from BPP.
+
+This is only a starting construction. We must not assume that every set-theoretic pullback or factorisation remains a categorical one in a category of stochastic morphisms. Nor should exact equality of kernels be confused with computational indistinguishability, or a commuting diagram in marginal distributions with a coupling of its outputs. A resource-aware semantics must specify the permissible observations, correlation structure, public parameters and error estimates. A quotient by approximate equality would require a separate congruence and composability proof.
+
+### 5.2 Security equivalence from matching diagrams
+
+**Baseline proposition (efficient arrow isomorphism).** Suppose that for each security parameter and aligned public key, two hash families $h_1:X_1\to Y_1$ and $h_2:X_2\to Y_2$ admit uniformly efficiently computable bijections $\alpha:X_1\to X_2$ and $\beta:Y_1\to Y_2$, with uniformly efficient inverses, satisfying
+
+$$
+h_2\circ\alpha=\beta\circ h_1.
+$$
+
+Suppose the public-key distributions can be transported in both directions by efficient inverse maps (or the keys are shared), and $\alpha$ pushes forward the input distributions used in the sampled-input games. Thus $\beta$ pushes forward the corresponding sampled-output distributions.
+
+Then preimage, second-preimage and collision resistance are each equivalent for these families in the respective games. Attacks transport in both directions with identical success probabilities and polynomial computational overhead.
+
+**Proof sketch.** For inversion, transform a challenge $y_1$ into $\beta(y_1)$, give it to an inverter for $h_2$, and map its returned candidate $x_2$ back through $\alpha^{-1}$. Commutativity and invertibility ensure that validity is preserved. For second preimages, transport the supplied input through $\alpha$ and the returned witness through its inverse; bijectivity preserves distinctness. For collisions transport both witnesses. Reverse the argument using the inverse square. Transport of the challenge distributions ensures the probabilities are preserved. Invalid witnesses can be rejected efficiently in the stated hash games.
+
+This is an isomorphism in the arrow category of the underlying efficient deterministic maps, with additional distribution compatibility. The stochastic setting contains these deterministic maps. It is a sufficient condition, not a necessary condition, for mutual security reductions. It shows that the original diagram-matching intuition has a precise mathematical interpretation. It does not show that any particular pair of existing hashes has such a square, establish either hash's absolute hardness, or give identical concrete running times.
+
+### 5.3 Why matching ordinary diagrams is too weak
+
+Assume hypothetically that an efficiently computable one-way permutation $f_\lambda$ exists on $\lambda$-bit strings. Define two compressing functions
+
+$$
+p(x,b)=x,\qquad q(x,b)=f_\lambda(x)
+$$
+
+on $\{0,1\}^{\lambda}\times\{0,1\}$. They have *the very same kernel pair*, because $f_\lambda$ is injective, and they are isomorphic as arrows of Set: use the identity on inputs and $f_\lambda$ on outputs. The projection $p$ has a trivial preimage algorithm, while inverting $q$ on sampled outputs would invert the assumed one-way permutation. Both have trivial collisions (flip $b$).
+
+The missing ingredient is the efficient inverse of the output relabelling. Neither the shape of a diagram, its ordinary set-theoretic isomorphism class, nor its fibre and kernel-pair data can be sufficient for a preimage-hardness invariant in this example. This is a *conditional separation*, not a proof that one-way permutations exist. It also shows why the equivalence must be indexed by the security game.
+
+### 5.4 Beyond literal isomorphism: a research programme
+
+Exact efficient isomorphism is likely too restrictive to relate many interesting real-world primitives. A more general proposal is to study a preorder of security games: write $G\preceq H$ when every PPT attack against $G$ can be uniformly transformed into a PPT attack against $H$ with at most polynomial overhead and a bound such as
+
+$$
+\mathrm{Adv}_H(B,\lambda)\geq
+\frac{\mathrm{Adv}_G(A,\lambda)}{p(\lambda)}-\nu(\lambda),
+$$
+
+where $p$ is an eventually positive polynomial bound and $\nu$ is negligible. Such reductions compose with polynomial-factor and negligible-error accounting. Mutual reducibility ($G\preceq H$ and $H\preceq G$) implies equivalence of the corresponding asymptotic hardness assertions, but not equality of concrete security or of every security property of the underlying primitives.
+
+The open research task is to identify nontrivial, checkable diagrammatic conditions that yield these reductions, especially when the vertical maps are stochastic, lossy, or only approximately distribution-preserving. We should compare the construction directly against existing categorical cryptography and game-based proof frameworks before claiming novelty. The hoped-for gain is a structural criterion for finding or excluding reductions that does more than rename the reductions themselves.
 
 ## 6. Where this could be useful
 
