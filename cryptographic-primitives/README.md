@@ -15,10 +15,10 @@ This note reconstructs that intuition in modern cryptographic language. It is in
 Let $h:X\to Y$ be a hash function on a fixed-length input space. In **Set**, we have the image factorisation
 
 $$
-X\xrightarrow{q}\operatorname{im}(h)\xrightarrow{i}Y,\quad h=i\circ q.
+X\xrightarrow{q}\mathrm{im}(h)\xrightarrow{i}Y,\quad h=i\circ q.
 $$
 
-When $|X|>|Y|$, distinct inputs must share an output. Nevertheless, if $X$ and $Y$ are finite, a set-theoretic section $s:\operatorname{im}(h)\to X$ of the surjection $q$ exists: choose one representative from each nonempty fibre.
+When $|X|>|Y|$, distinct inputs must share an output. Nevertheless, if $X$ and $Y$ are finite, a set-theoretic section $s:\mathrm{im}(h)\to X$ of the surjection $q$ exists: choose one representative from each nonempty fibre.
 
 A two-sided inverse generally does not exist; a preimage selector does. Those are different statements.
 
@@ -59,8 +59,8 @@ Here is an elementary, established type of implication that the programme should
 **Proposition (sampled-image preimage resistance under sufficient compression).** Let $A$ be a preimage adversary in the experiment above, receiving $k$ and $y=h_{\lambda,k}(x)$ for uniform $x$. There is a collision adversary $B$, with polynomial overhead, such that
 
 $$
-\operatorname{Adv}_{\rm pre}(A,\lambda)
-\le \operatorname{Adv}_{\rm coll}(B,\lambda)+2^{n(\lambda)-m(\lambda)}.
+\mathrm{Adv}_{\mathrm{pre}}(A,\lambda)
+\le \mathrm{Adv}_{\mathrm{coll}}(B,\lambda)+2^{n(\lambda)-m(\lambda)}.
 $$
 
 In particular, if the family is collision resistant and $m(\lambda)-n(\lambda)=\omega(\log\lambda)$, it is preimage resistant in this experiment.
@@ -70,15 +70,15 @@ In particular, if the family is collision resistant and $m(\lambda)-n(\lambda)=\
 For a fixed key, writing $h=h_{\lambda,k}$, the probability that $A$ happens to return the original input is
 
 $$
-2^{-m}\sum_{y\in\operatorname{im}h}
+2^{-m}\sum_{y\in\mathrm{im}h}
 \sum_{x\in h^{-1}(y)}\Pr[A(k,y)=x]
-\le 2^{-m}|\operatorname{im}h|
+\le 2^{-m}|\mathrm{im}h|
 \le 2^{n-m}.
 $$
 
 The first inequality holds because for each $y$ the inner sum is at most one, even for a randomised adversary. Averaging over keys, successful inversion either gives a collision or returns the original sample. The inequality follows. Under the stated compression condition, the additive term is negligible. $\square$
 
-The categorical picture is that inversion produces a second lift of the sampled output; most successful lifts cannot equal the original lift when compression is sufficiently large. Their pair lies outside the diagonal of the kernel pair.
+The categorical picture is that inversion produces a second lift of the sampled output; the probability of returning exactly the original lift becomes negligible when compression is sufficiently large. Whenever the lifts are distinct, their pair lies outside the diagonal of the kernel pair.
 
 This theorem is conditional, and it does not prove that any particular hash is collision resistant. Its value here is methodological: we can identify exactly which structural, probabilistic and computational ingredients are required. Related hash-security implications and separations are established in Rogaway and Shrimpton (2004).
 
