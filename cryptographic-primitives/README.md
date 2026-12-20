@@ -4,7 +4,7 @@
 
 ## Motivation
 
-This research programme began with a paper I wrote many years ago, which I no longer have. I was trying to represent hash functions as morphisms in categories and understand under what structural and computational hypotheses such morphisms could be one-way.
+This research programme began with a paper on elliptic-curve-based hash functions that I wrote for a cryptography course at the University of Calgary many years ago, which I no longer have. I was trying to represent these hash functions as morphisms in categories and use that representation to understand their various security properties, including the structural and computational hypotheses under which such morphisms could be one-way.
 
 The original approach was more specific than a representation in Set. I tried to define a category whose admissible morphisms were computationally restricted, and I found that probability had to enter the construction: deterministic polynomial time alone was not an adequate model for adversaries. The original formulation did not work as well as I wanted.
 
@@ -13,6 +13,8 @@ A second motivating idea was to establish the security equivalence of different 
 The question was not merely whether a hash function could be drawn as an arrow. Almost any function can be. The interesting question was whether the properties of the arrow, the objects it connects, and the allowed constructions on those objects could tell us something about the difficulty of going in the opposite direction.
 
 This note reconstructs that intuition in modern cryptographic language. It is intended as the entrance to the broader programme, not as a claim that category theory alone proves cryptographic hardness.
+
+For a concrete worked example of the original cryptographic application, read [Elliptic-curve hashes: kernel witnesses and security equivalence](ECC-HASH-BENCHMARK.md). It examines a discrete-logarithm-based compression function, relates its three security games to ECDLP, and contrasts a genuine efficient diagram equivalence with an abstract group-theoretic isomorphism that conceals a hard witness. This is a reconstructed benchmark, not a claim to have recovered the exact hash construction from the course paper.
 
 ## 1. The distinction that matters
 
