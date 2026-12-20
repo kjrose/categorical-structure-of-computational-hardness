@@ -1,37 +1,45 @@
 # Reader's Guide
 
-This is the entry point for a developing research programme. The guide is a living document; note identifiers below refer to planned work until corresponding files are published.
+This is the entry point for an active, developing mathematical research programme. Each numbered note is a working draft. Start with the [README](README.md) for the motivation, then choose a route through the actual mathematics.
 
-## The short version
+## The central question
 
-The question is whether understanding the structure of computational transformations can tell us something substantive about hardness.
+When can structure-preserving transformations tell us something substantive about computational hardness? Category theory describes composition and obstructions; model theory describes definability and interpretations; cryptography supplies the challenge of quantifying efficient adversaries correctly.
 
-The immediate aim is not to solve P versus NP or prove a cryptographic assumption. It is to find a precise language in which well-chosen examples, obstructions and counterexamples can be expressed, then determine whether that language yields any mathematics we could not already obtain by treating each problem in isolation.
-
-Start with the [README](README.md) and [roadmap](ROADMAP.md).
+The programme starts with calibration and negative results, rather than claiming a new lower-bound method. The [roadmap](ROADMAP.md) distinguishes existing notes, open questions and planned background material.
 
 ## Core reading path
 
-1. **What are the morphisms?** Read Programme I of the roadmap. Start with ordinary polynomial-time many-one reductions before generalizing to search, probabilistic or oracle reductions. FND-001 and CN-001 will develop this foundation.
-2. **What exactly is hard?** Read Programme II. Distinguish existence of preimages, efficient inversion in the worst case, and the success probability of an efficient adversary. FND-002 and CN-002 will make these distinctions precise.
-3. **What can an invariant obstruct?** Read Programme IV. A property that is monotone under a specified class of maps may rule out a map in that class. What matters is whether the class includes the algorithms one wants to exclude.
-4. **Where does logic enter?** Read Programme III for the finite-model-theoretic track and its relationship to definability and expressibility. FND-003 and CN-003 are planned.
-5. **Does it survive contact with cryptography?** Read Programme V for proposed case studies. Begin with toy examples, known equivalences and ordinary security definitions before progressing to less understood assumptions.
+1. **[FND-001 — The category of polynomial-time reductions](foundations/FND-001-polynomial-time-reductions/README.md).** Define the objects and arrows, then see what the reachability preorder forgets.
+2. **[NR-001 — Computability limitations of monotone invariants](negative-results/NR-001-computable-monotones/README.md).** Understand degree collapse and the Rice-type argument, including what these do not rule out.
+3. **[NR-002 — Complementation symmetry](negative-results/NR-002-complementation-symmetry/README.md).** See why acceptance polarity matters and why witness structure is a promising extension.
+4. **[R-001 — Categorical products and decidability](results/R-001-products-and-decidability/README.md).** A concrete structural theorem: existence of a categorical self-product forces decidability.
+5. **[R-002 — Affine reduction orders and hyperplane reconstruction](results/R-002-affine-reductions/README.md).** A deliberately restricted laboratory with exact finite invariants, explicit counterexamples, and a reproducible computation. Read this if you want to see the programme work on a tractable mathematical problem.
+6. **[NR-003 — Loss of security quantifiers](negative-results/NR-003-security-quantifiers/README.md).** Cryptographic security is not a pointwise maximum over all polynomial-time algorithms.
+7. **[NR-004 — Sparsity and generic computational hardness](negative-results/NR-004-sparse-expansions/README.md).** The expansion of a mathematical structure can expose concentrated information even when the added relation is sparse.
 
-## Optional detours
+The first four notes form the foundational narrative. The last three can be read independently with the baseline definitions.
 
-| If your background is mainly… | Where to start |
+## Specialist routes
+
+| Background or interest | Suggested route |
 | --- | --- |
-| Category theory | Programme I, then II; pay particular attention to asymptotics, uniformity and security games. |
-| Complexity theory | Programmes I and IV; ask whether categorical structure adds information beyond the reduction preorder. |
-| Cryptography | Programme II, then V and IV; check distributions, adversary models and exact reductions. |
-| Model theory or logic | Programme III, then I and IV; check the relationship between definable and general efficient maps. |
-| General mathematics | The forthcoming course notes CN-001–003 will provide background and worked examples. |
+| Category theory | FND-001 → NR-002 → R-001 → NR-001 |
+| Complexity and computability | FND-001 → NR-001 → NR-002 → R-001 |
+| Combinatorics and finite algebra | R-002, then NR-001 for the contrast with unrestricted reductions |
+| Cryptography | NR-003 → NR-004 → R-002; then FND-001 for reductions |
+| Model theory and logic | NR-002 → NR-004 → the model-theoretic roadmap |
 
-## How to read the research claims
+The planned course notes CN-001–007 will fill in mathematical background where needed. Their identifier list and intended scope are in the roadmap; they have not yet been written.
 
-A **working draft** is an argument to be checked, not a certified or peer-reviewed result. A research question is not a formal conjecture. An illustrative example is not an asymptotic lower bound. A result about a restricted morphism class is not necessarily a cryptographic hardness theorem.
+## The first experimental result
 
-The project welcomes rigorous criticism, particularly explicit counterexamples, prior literature, alternative formulations, and explanations of why an apparently promising approach fails. Such criticism can produce the next note rather than ending the discussion.
+In R-002, all 382 input-affine equivalence classes of five-variable Boolean functions have distinct hyperplane-restriction profiles; 350 of those classes are period-free. The [C++ verification program](results/R-002-affine-reductions/affine-hyperplane-reconstruction.cpp) independently reproduces the lower-dimensional checks and uses an exhaustive coverage argument at dimension five together with the established class count. This is computational evidence for a general reconstruction question, not a proof at arbitrary dimension.
 
-The related [Combinatorial Structure of Interacting Systems](https://github.com/kjrose/combinatorial-structure-of-interacting-systems) programme uses a similar approach: identify a structural hypothesis, test it, record the limits of inference, and pursue what survives.
+## How to read research claims
+
+A working draft is an argument to be checked, not a peer-reviewed result. A candidate conjecture is distinct from a theorem. A lower bound or counterexample in a named oracle or restricted morphism model does not establish an unrestricted cryptographic hardness claim.
+
+The research programme welcomes objections, corrections, alternative proofs, and concrete counterexamples. Failed approaches are valuable when they reveal exactly which assumptions or information were missing.
+
+The companion [Combinatorial Structure of Interacting Systems](https://github.com/kjrose/combinatorial-structure-of-interacting-systems) programme follows the same research convention: formulate a structural hypothesis, test it, preserve limitations and pursue what survives.
