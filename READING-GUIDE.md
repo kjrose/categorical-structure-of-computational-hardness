@@ -10,6 +10,8 @@ The programme starts with calibration and negative results, rather than claiming
 
 ## Core reading path
 
+**Start here for the original intuition:** [Hash functions as morphisms](cryptographic-primitives/README.md). The lost paper's motivating ideas are reconstructed here: efficient probabilistic morphisms, the distinction between three hash security games, equivalence via matching resource-aware diagrams, and a conditional counterexample showing why ordinary categorical isomorphism is too weak. Then proceed to the numbered foundational notes below.
+
 1. **[FND-001 — The category of polynomial-time reductions](foundations/FND-001-polynomial-time-reductions/README.md).** Define the objects and arrows, then see what the reachability preorder forgets.
 2. **[NR-001 — Computability limitations of monotone invariants](negative-results/NR-001-computable-monotones/README.md).** Understand degree collapse and the Rice-type argument, including what these do not rule out.
 3. **[NR-002 — Complementation symmetry](negative-results/NR-002-complementation-symmetry/README.md).** See why acceptance polarity matters and why witness structure is a promising extension.
@@ -27,7 +29,7 @@ The first four notes form the foundational narrative. The last three can be read
 | Category theory | FND-001 → NR-002 → R-001 → NR-001 |
 | Complexity and computability | FND-001 → NR-001 → NR-002 → R-001 |
 | Combinatorics and finite algebra | R-002, then NR-001 for the contrast with unrestricted reductions |
-| Cryptography | NR-003 → NR-004 → R-002; then FND-001 for reductions |
+| Cryptography | [Hash functions as morphisms](cryptographic-primitives/README.md) → NR-003 → NR-004 → R-002; then FND-001 for reductions |
 | Model theory and logic | NR-002 → NR-004 → the model-theoretic roadmap |
 
 The planned course notes CN-001–007 will fill in mathematical background where needed. Their identifier list and intended scope are in the roadmap; they have not yet been written.
