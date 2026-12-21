@@ -1,6 +1,6 @@
 # Research Roadmap
 
-**Status:** Active working programme, updated 2026-12-19 following two independent research-review passes and an independent computational check. All notes are working drafts, not claims of novelty or peer review.
+**Status:** Active working programme, updated 2026-12-21: the earlier review and affine verification are retained, and a literature-led topos/resource-semantics track is incorporated. All notes are working drafts, not claims of novelty or peer review.
 
 ## 1. The question and its constraints
 
@@ -8,7 +8,7 @@ Can independently motivated structural properties of computational transformatio
 
 The review established three useful limitations: mutual reducibility collapses monotones; a Rice-type argument rules out total computable nonconstant monotones from arbitrary NP-verifier descriptions; complementation makes acceptance polarity invisible in bare Red. These statements constrain the proposed methods. They do not establish that another mathematically meaningful characterisation cannot yield a new proof technique.
 
-The numbering below replaces the provisional identifiers in the founding prospectus. Subsequent notes should preserve these assigned IDs.
+The numbering below replaces the provisional identifiers in the founding prospectus. Subsequent notes should preserve assigned IDs of substantive notes. The previously planned but unwritten search/promise foundation and basic categories course note are now provisionally FND-004 and CN-008, respectively, to accommodate the new FND-002 and CN-001; their scope is unchanged.
 
 ## 2. Notes now available
 
@@ -21,8 +21,12 @@ The numbering below replaces the provisional identifiers in the founding prospec
 | [NR-003](negative-results/NR-003-security-quantifiers/README.md) | Pointwise supremum failure; resource-indexed security guarantees |
 | [R-002](results/R-002-affine-reductions/README.md) | Affine reductions, essential dimension, restriction shadows and reconstructed decks through five variables |
 | [NR-004](negative-results/NR-004-sparse-expansions/README.md) | Sparse idealised oracle relations can encode substantial computational information |
+| [FND-002](foundations/FND-002-resource-graded-security-semantics/README.md) | Resource-graded executions and witnessed security reductions; working foundation |
+| [R-003](results/R-003-resource-graded-modalities/README.md) | Graded necessity laws and failure of fixed-budget idempotence; elementary benchmark |
+| [NR-005](negative-results/NR-005-gluing-and-efficient-computation/README.md) | Extensional sections need not be efficiently realizable; oracle inversion benchmark |
+| [CN-001](course-notes/CN-001-forcing-and-computational-semantics/README.md) | Course note on forcing, sheaves and computational semantics |
 
-The preliminary [foundations memorandum](foundations/README.md) preserves the original motivation. The seven numbered notes supersede its provisional plan as a current index.
+The preliminary [foundations memorandum](foundations/README.md) preserves the original motivation. The current numbered notes supersede its provisional plan as a current index.
 
 ### Review provenance and limitations
 
@@ -46,11 +50,11 @@ These corrections are incorporated in the notes. The private review memoranda ar
 
 - **Q-P1 (products):** Characterise decidable languages admitting self-products. If a self-product exists, its paired map has image the membership-agreement relation; does joint honesty follow, or is there a counterexample?
 - **Q-A (rigidity):** Classify equivalences of Red and Red°. Determine how much of language and algorithm structure is recoverable from endomorphism monoids and distinguish categorical definability from a decision procedure.
-- **FND-002 (planned):** Search and promise problems, witness relations, and a benchmark dictionary for worst-case inversion. Check exact hypotheses of worst-case one-wayness and p-isomorphism results; do not confuse them with average-case cryptographic security.
+- **FND-004 (planned; previously FND-002):** Search and promise problems, witness relations, and a benchmark dictionary for worst-case inversion. Check exact hypotheses of worst-case one-wayness and p-isomorphism results; do not confuse them with average-case cryptographic security.
 
 ### C. Resource-indexed cryptographic security
 
-- **Q-S1:** Define a category of security games with explicit resource-indexed advantage bounds. Verify identity and composition; prove which operations preserve negligibility. The quantifier result in NR-003 is a design constraint rather than a completed enriched-category construction.
+- **Q-S1 (FND-002 working foundation):** A modest category of witnessed security reductions now has explicit resource grades, identity, composition and an elementary transfer argument. Its relationship to probabilistic executions and a resource-sound internal language is still open; NR-003 remains the quantifier design constraint.
 - Compare concrete security, black-box and non-black-box reductions, and categorical composability. Start with toy games and known benchmarks before studying assumptions.
 - Planned follow-up: formalize search, worst-case and average-case inversion, preimage versus collision resistance, and keyed families separately.
 
@@ -61,11 +65,20 @@ These corrections are incorporated in the notes. The private review memoranda ar
 - **Q-F:** Compare behavioural equivariance, trace-level equivariance, pointer-only oracle interfaces and random-label models. Review existing generic-group models and their actual lower-bound proofs; naturality alone is not a lower bound.
 - **FND-003 (planned):** Logical interpretations, counting-width benchmarks, descriptive complexity and explicit resource models. Read game comonads and CSP polymorphism methods as examples of successful restricted obstructions.
 
-## 4. Background course notes (planned)
+### E. Topos semantics and resource-aware local-to-global obstructions (highest literature priority)
+
+- **Q-T1 (forcing):** Reconstruct Lambert (2021), especially §§3, 8 and 10. Relate ordinary execution forcing to the graded laws in R-003; consider future cosieves, opposite-category sites, sheaves/cosheaves and Isbell duality only with explicit variance and proved topology axioms. Resolve the surjectivity issue without assuming all estimator values reachable.
+- **Q-T2 (effective sections):** Separate the existence of a section from efficient, uniform, probabilistic realization. Read NR-005 and the [efficient section/gluing research question](conjectures/efficient-section-obstructions/README.md); benchmark first on trivial sites and finite oracle games, then on nontrivial task sheaves.
+- **Q-T3 (probabilistic composition):** Study the December 17, 2026 revision of Farshim et al., and Broadbent–Karvonen, before enriching FND-002. Prove resource soundness, context compatibility, and advantage-loss laws. Compare quantitative realizability, bounded linear logic and the categorical complexity literature.
+- **Q-T4 (genuine structural obstruction):** Seek a sound, independently evaluable obstruction to efficient realization, not simply failure of extensional gluing or a restatement of the optimum running time. No hardness conclusion has been obtained.
+- Read [the December 21 literature audit](references/2026-12-21-topos-resource-semantics.md), which records Lambert’s single indexed direct citing paper and flags its variance, terminal-sheaf and algorithmic-realization proof obligations. Keep the finite affine laboratory as the highest experimental priority.
+
+## 4. Background course notes (working and planned)
 
 | ID | Scope |
 | --- | --- |
-| CN-001 | Categories, reductions, degrees, p-isomorphisms and structural complexity |
+| [CN-001](course-notes/CN-001-forcing-and-computational-semantics/README.md) | Forcing, sheaves and computational semantics (working course note) |
+| CN-008 (planned; previously CN-001) | Categories, reductions, degrees, p-isomorphisms and structural complexity |
 | CN-002 | Worst-case inversion, honesty and standard one-wayness notions |
 | CN-003 | Average-case complexity, security games and concrete resource bounds |
 | CN-004 | Finite model theory, interpretations and descriptive complexity |
@@ -78,6 +91,8 @@ Background notes should explain known mathematics rather than claim originality.
 ## 5. Literature priorities
 
 Useful verified starting points include Pauly on multivalued reductions, [Hadek–Jakl–Opršal on categorical CSP](https://arxiv.org/abs/2503.10353), [Krokhin et al. on topology and adjunction in promise CSP](https://arxiv.org/abs/2003.11351), and [Montgomery–Patranabis on monoid actions in cryptography](https://eprint.iacr.org/2024/236). Other leads include Blass, Basu–Isik, Broadbent–Karvonen, Bellare, Lehtonen, the concrete-security literature, and the generic-group and finite-model-theory literatures. Read originals and verify exact scope before asserting overlap or novelty.
+
+The [2026-12-21 literature audit](references/2026-12-21-topos-resource-semantics.md) adds a forward citation check and annotated priority list: Lambert; Hernández–Sánchez-Soto (direct citation); Farshim et al. v2; Broadbent–Karvonen; Felber–Hummes Flores–Rincon Galeana; Chanus–Mazza; Dal Lago–Giusti; Dal Lago–Hofmann; Basu–Isik. Only the first identified citing preprint is designated a direct citation; the others are related literature. Recheck the citation index and revisions when updating this track.
 
 ## 6. Programme conventions
 
