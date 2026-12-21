@@ -100,3 +100,8 @@ The programme now treats access to computational capabilities as an explicit ind
 - [Roadmap §7](ROADMAP.md#7-oracle-relative-capability-collapse-and-composable-computational-power-new-theoretical-priority) — capability transport, proof translations, structural obstructions and resource-sensitive security. Planned R-004, NR-006, R-005, FND-005 and background notes; all are research targets, not established new results.
 
 The aim is to understand which structural constraints preserve efficient realizability, where explicit capabilities remove an obstruction, and which quantitative witnesses transfer between ordinary reductions, proof systems and cryptographic primitives. We retain existing research tracks and the distinction between extensional mathematical existence and efficient uniform computation.
+
+
+### First oracle laboratory experiment
+
+[**EXP-001 — Linear oracle capability lattice**](experiments/EXP-001-linear-oracle-capabilities/README.md) is now available as a reproducible working benchmark. It exhaustively verifies 4,096 capability regimes across five query budgets (20,480 comparisons between a linear-algebra solver and an independent adaptive decision-tree solver), confirms the counts analytically, and records all generated data and tests. Even equal-size full-rank bases can have different target-realization costs: the example generalizes to a 3-versus-n query separation. This is a restricted oracle-query result and a calibration of the resource-sensitive programme, not a new general hardness theorem.
