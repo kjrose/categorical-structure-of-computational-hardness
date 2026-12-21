@@ -20,7 +20,13 @@ The programme starts with calibration and negative results, rather than claiming
 6. **[NR-003 — Loss of security quantifiers](negative-results/NR-003-security-quantifiers/README.md).** Cryptographic security is not a pointwise maximum over all polynomial-time algorithms.
 7. **[NR-004 — Sparsity and generic computational hardness](negative-results/NR-004-sparse-expansions/README.md).** The expansion of a mathematical structure can expose concentrated information even when the added relation is sparse.
 
-The first four notes form the foundational narrative. The last three can be read independently with the baseline definitions.
+The first four notes form the foundational narrative. The next three can be read independently with the baseline definitions. The following track extends the resource-security work after the December 2026 literature review.
+
+8. **[CN-001 — Forcing, sheaves and computational semantics](course-notes/CN-001-forcing-and-computational-semantics/README.md).** Background detour: learn why truth at a state and truth under all continuations differ, and how variance and gluing work.
+9. **[FND-002 — Resource-graded security semantics](foundations/FND-002-resource-graded-security-semantics/README.md).** Carry explicit resource and advantage-loss grades through security reductions; read NR-003 first.
+10. **[R-003 — Resource-graded modalities](results/R-003-resource-graded-modalities/README.md).** An elementary benchmark: fixed-budget persistence fails, and composition needs resource addition.
+11. **[NR-005 — Gluing does not imply efficient computation](negative-results/NR-005-gluing-and-efficient-computation/README.md).** The important distinction between existence of a section and computational access to it, with a random-permutation query benchmark.
+12. **[Efficient section and gluing obstructions](conjectures/efficient-section-obstructions/README.md).** Open research questions and falsification tests.
 
 ## Specialist routes
 
@@ -29,10 +35,15 @@ The first four notes form the foundational narrative. The last three can be read
 | Category theory | FND-001 → NR-002 → R-001 → NR-001 |
 | Complexity and computability | FND-001 → NR-001 → NR-002 → R-001 |
 | Combinatorics and finite algebra | R-002, then NR-001 for the contrast with unrestricted reductions |
-| Cryptography | [Hash functions as morphisms](cryptographic-primitives/README.md) → NR-003 → NR-004 → R-002; then FND-001 for reductions |
-| Model theory and logic | NR-002 → NR-004 → the model-theoretic roadmap |
+| Cryptography | [Hash functions as morphisms](cryptographic-primitives/README.md) → NR-003 → FND-002 → R-003 → NR-005; NR-004 and R-002 for oracle and finite-algebra benchmarks; FND-001 for reductions |
+| Model theory and logic | NR-002 → CN-001 → Lambert → R-003 → NR-005; NR-004 and the model-theoretic roadmap |
+| Topos theory / local-to-global problems | CN-001 → Lambert §§3, 8, 10 → FND-002 → R-003 → NR-005 → efficient section/gluing questions |
 
-The planned course notes CN-001–007 will fill in mathematical background where needed. Their identifier list and intended scope are in the roadmap; they have not yet been written.
+CN-001 is now available. The planned CN-002–008 will fill in further mathematical background; their provisional identifiers and scope are in the roadmap.
+
+## Literature-led research detour (December 2026)
+
+Read the [literature and citation audit](references/2026-12-21-topos-resource-semantics.md). Begin with [Lambert (2021)](https://arxiv.org/abs/2111.07461), then the recent [categorical UC paper](https://arxiv.org/abs/2608.04521v2) (revised December 17, 2026), and [Broadbent–Karvonen](https://arxiv.org/abs/2208.13232). For a nontrivial local-to-global benchmark read the 2025 [task sheaf paper](https://arxiv.org/abs/2503.02556). The audit identifies one indexed direct citing preprint, [Hernández–Sánchez-Soto (2026)](https://arxiv.org/abs/2606.19519), and explains why its proposed sheafification is not yet a demonstrated algorithmic realization. The graded extension is a working direction, not an established complexity separation.
 
 ## The first experimental result
 
