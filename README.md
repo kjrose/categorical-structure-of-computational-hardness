@@ -21,6 +21,7 @@ The original motivation was a now-lost paper on hash functions as morphisms in a
 - **Foundations:** categories of problems, algorithms and reductions; resource bounds; uniformity; relationships between different notions of reduction.
 - **Model theory:** definable maps, interpretations, finite structures and logical expressibility; what can be transferred to computational complexity and under which assumptions.
 - **Cryptographic primitives:** one-way functions, hash functions, trapdoor functions and security reductions, with explicit distributions, security parameters and adversary classes.
+- **Resource-graded forcing and local-to-global computation:** use contextual semantics, graded execution laws and effective realization to investigate which structural properties can survive budgeted adversarial transformations.
 - **Invariants and obstructions:** find nontrivial properties preserved or monotone under specified reductions; investigate separation results and the limitations of restricted models.
 - **Negative results:** record failed conjectures, counterexamples, vacuous categorical characterizations and cases where a structural invariant cannot distinguish hardness.
 - **Positive results and experiments:** reproduce known benchmarks, derive restricted results, and construct reproducible small examples or counterexamples.
@@ -32,6 +33,7 @@ The long-term ambition is to develop methods capable of informing the study of c
 - [Hash functions as morphisms](cryptographic-primitives/README.md) — the original motivation, probabilistic morphisms and security equivalence; begin here for the intuition.
 - [Research roadmap](ROADMAP.md) — the initial progression of questions, from definitions and benchmarks to candidate obstruction arguments.
 - [Reader's guide](READING-GUIDE.md) — a guided route through the project, to be adapted as notes appear.
+- [Topos semantics and resource-aware cryptography — literature review (December 21, 2026)](references/2026-12-21-topos-resource-semantics.md) — forward citation audit, recent categorical cryptography, and new research questions.
 
 The planned structure follows the companion programme, [Combinatorial Structure of Interacting Systems](https://github.com/kjrose/combinatorial-structure-of-interacting-systems).
 
@@ -50,7 +52,7 @@ The planned structure follows the companion programme, [Combinatorial Structure 
 
 ## Current working research notes
 
-These notes incorporate the two initial research reviews and subsequent independent checks. All are working drafts; elementary deductions, established benchmarks and computational results are distinguished from unresolved questions and claims of novelty.
+These notes incorporate the two initial research reviews, subsequent independent checks, and the December 21 literature-led topos/resource-semantics extension. All are working drafts; elementary deductions, established benchmarks and computational results are distinguished from unresolved questions and claims of novelty.
 
 | Note | Focus | Status |
 | --- | --- | --- |
@@ -61,8 +63,16 @@ These notes incorporate the two initial research reviews and subsequent independ
 | [NR-003](negative-results/NR-003-security-quantifiers/README.md) | Loss of security quantifiers under categorical abstraction | Working draft; concrete-security benchmark |
 | [R-002](results/R-002-affine-reductions/README.md) | Affine reduction orders and hyperplane reconstruction | Working draft; tested through five variables, with reproducible code |
 | [NR-004](negative-results/NR-004-sparse-expansions/README.md) | Sparsity does not preserve generic computational hardness | Working draft; idealised oracle counterexample |
+| [CN-001](course-notes/CN-001-forcing-and-computational-semantics/README.md) | Forcing, sheaves and computational semantics | Working course note; established background |
+| [FND-002](foundations/FND-002-resource-graded-security-semantics/README.md) | Resource-graded security semantics and witnessed reductions | Working foundation; elementary security transfer |
+| [R-003](results/R-003-resource-graded-modalities/README.md) | Graded necessity and resource-aware composition | Working draft; deterministic benchmark |
+| [NR-005](negative-results/NR-005-gluing-and-efficient-computation/README.md) | Extensional gluing does not imply efficient computation | Working draft; oracle-query benchmark |
 
 The affine laboratory currently distinguishes all 382 five-variable input-affine classes by their hyperplane-restriction profiles (350 period-free classes). This is a finite computational result, not a proof of the general reconstruction conjecture. The verification program is included with R-002.
+
+### New research axis: contextual security and efficient sections
+
+Lambert’s topos account of consensus safety supplies a logical prototype for reasoning over admissible executions. FND-002 and R-003 explore a graded variant that keeps resource expenditure and the NR-003 quantifiers visible. NR-005 supplies an explicit limitation: an extensional inverse section need not have an efficient realization. The [efficient section and gluing obstruction research question](conjectures/efficient-section-obstructions/README.md) connects this with the original hash-function motivation, without presupposing a hardness lower bound. The priority literature includes [categorical UC (revised December 17, 2026)](https://arxiv.org/abs/2608.04521v2), categorical composable cryptography, task sheaves, Boolean extensive categories, and quantitative realizability. See the linked literature audit for scope and provenance.
 
 ## Research note structure
 
@@ -76,6 +86,6 @@ Substantive papers should eventually include self-contained LaTeX source, a comp
 
 ## Status
 
-Active research programme; seven working notes, an initial computational result, and provisional research directions. No cryptographic hardness assumption is asserted as proved or disproved. Corrections, alternative proofs and counterexamples are welcome through GitHub issues.
+Active research programme; eleven numbered working notes, including a course note, an initial computational result, a literature audit and provisional research directions. No cryptographic hardness assumption is asserted as proved or disproved. Corrections, alternative proofs and counterexamples are welcome through GitHub issues.
 
 Please cite individual notes and their specific revisions or tagged releases. Formal licensing is pending.
