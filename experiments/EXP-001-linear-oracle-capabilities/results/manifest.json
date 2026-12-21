@@ -1,0 +1,41 @@
+{
+  "allowed_forms": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "budgets": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "dimension": 4,
+  "exact_cross_checks": 20480,
+  "full_rank_four_form_counts": {
+    "3": 96,
+    "4": 216
+  },
+  "min_exact_counts": {
+    "3": 2765,
+    "4": 780,
+    "impossible": 551
+  },
+  "regimes": 4096,
+  "sha256": {
+    "profiles.csv": "0083e5ea53bb53c089d61aabe7307250608f97298a762bd3e137ec266cc3b797",
+    "rank_counts.csv": "67ead692ed645a8c83c23f2076dc4e94a9be3bcb0219e154490aa93b0f9335a1",
+    "regimes.csv": "f3fe4568e6fa397e333454d09fb4e30ec9632f152f6b3b2da2420dad5c63bfb7"
+  },
+  "target_dimension": 2
+}
