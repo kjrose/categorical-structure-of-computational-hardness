@@ -99,3 +99,29 @@ The [2026-12-21 literature audit](references/2026-12-21-topos-resource-semantics
 Motivation → hypothesis → formalisation → proof or counterexample → explanation → surviving results → open questions.
 
 Preserve failed approaches and corrections. Label assumptions, models and sources. Reproduce benchmarks before claiming a new theorem. Substantive research notes should eventually receive self-contained LaTeX source and compiled PDFs after review; the present Markdown notes are review drafts. No general hardness conjecture has been established or refuted.
+
+
+## 7. Oracle-relative capability collapse and composable computational power (new theoretical priority)
+
+**Added 2026-12-21.** This track extends Sections C and E, rather than replacing the affine laboratory or existing model-theoretic work. Its motivation is to understand how computational categories change when new capabilities are made admissible, and what witnesses or obstructions distinguish the resulting worlds.
+
+- [Detailed literature review: categorical UC, oracle relativity and interactive proofs](references/2026-12-21-categorical-uc-and-oracle-relativity.md). Includes Farshim et al. v2, Broadbent–Karvonen, Maurer–Renner, Hofheinz–Unruh–Müller-Quade, Meier, Maurer–Pietrzak, Baker–Gill–Solovay, Babai–Moran, Shamir, Aaronson–Wigderson, and Van Oosten.
+- [Working research question: oracle-relative capability collapse](conjectures/oracle-relative-capability-collapse/README.md). Defines relative reduction categories and a thin-category benchmark: a nontrivial language L is in P^O iff L is isomorphic to the fixed easy language {1} in the polynomial oracle many-one reducibility preorder. P^O = NP^O iff the full inclusion of nontrivial P^O languages into nontrivial NP^O languages is essentially surjective. In a separating oracle world a required reverse arrow is missing. This is a restatement/calibration of classical relativization, not an independent proof of separation. Preserve actual witnesses and overhead in richer categories: mutual reduction is not necessarily an isomorphism of functions.
+- **Q-O1:** Define capability-indexed, resource-transporting reduction witnesses and oracle substitution; compare with relative recursion on partial combinatory algebras.
+- **Q-O2:** Seek independently evaluable obstructions to the missing arrow in restricted oracle models; reproduce both BGS worlds and the forward-only versus inverse-oracle benchmark.
+- **Q-O3:** Formulate proof-system translations preserving completeness, soundness and resource budgets. Arthur–Merlin interaction with an untrusted prover is not the same as trusted oracle access. Reproduce the constant-round collapse and study IP = PSPACE and its nonrelativizing ingredient.
+- **Q-O4:** Relate mutually witnessed resource-aware reductions and composable cryptographic equivalence without assuming an algebraic isomorphism preserves security.
+- **Q-O5:** Investigate graded oracle-adjunction/relative realizability and test relativization, algebrization and black-box limitations explicitly.
+
+### Queue (planned, not yet reviewed results)
+
+| ID | Deliverable | Dependencies |
+|---|---|---|
+| R-004 | Resource-transported observational distance; sequential/parallel composition and resource-aware dummy adversary | FND-002, NR-003, Farshim III.3/III.8/III.12; Broadbent–Karvonen §5 |
+| NR-006 | Fixed-budget indistinguishability is not a congruence; random permutation context counterexample | R-004 setup, NR-005 |
+| R-005 | Oracle-relative simulator-complexity lower bound; compare forward-only with inverse access | NR-005, R-004, explicit shared oracle |
+| FND-005 (provisional) | Capability-indexed categories of witnessed reductions; exact transport laws and distinction from reduction degrees | FND-001/002, Q-O1/2, Van Oosten |
+| CN-006 (expanded existing scope) | Relativization, oracle access, AM/IP, natural proofs, algebrization and black-box barriers | BGS, Babai–Moran, Shamir, Aaronson–Wigderson |
+| CN-009 (planned) | Categorical composable cryptography, simulation-based security and the distinctions between game reductions and UC | Farshim v2, Broadbent–Karvonen, Maurer–Renner |
+
+Highest next theoretical priority: R-004 and the permutation-oracle simulator example, with Q-O1–Q-O3 developed in parallel at the level of working definitions. No claim that a categorical reformulation resolves P versus NP, and no novelty claim until proof, comparison with prior art and independent review.
