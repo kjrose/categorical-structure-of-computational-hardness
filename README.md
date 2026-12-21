@@ -89,3 +89,14 @@ Substantive papers should eventually include self-contained LaTeX source, a comp
 Active research programme; eleven numbered working notes, including a course note, an initial computational result, a literature audit and provisional research directions. No cryptographic hardness assumption is asserted as proved or disproved. Corrections, alternative proofs and counterexamples are welcome through GitHub issues.
 
 Please cite individual notes and their specific revisions or tagged releases. Formal licensing is pending.
+
+
+## New research axis: oracle-relative capability collapse
+
+The programme now treats access to computational capabilities as an explicit index of categories of problems and transformations. The motivation is precisely the contrasting oracle worlds in Baker–Gill–Solovay, and the additional proof power obtained by bounded randomized interaction in Arthur–Merlin systems. Trusted oracle access and interaction with an untrusted prover are different mechanisms.
+
+- [Literature review: categorical UC, oracle-relative computation and interactive proofs](references/2026-12-21-categorical-uc-and-oracle-relativity.md) — detailed comparison of Farshim et al. (December 17, 2026 revision), Broadbent–Karvonen, constructive cryptography, oracle relativization, interactive proofs, and relative realizability.
+- [Research question: oracle-relative capability collapse](conjectures/oracle-relative-capability-collapse/README.md) — a precise elementary calibration: a nontrivial language L is in P^O iff it is isomorphic to the easy decision language {1} in the **thin** oracle polynomial-time reduction category. The loop exists for every nontrivial NP^O language in a collapsing world, and a required arrow fails in a separating world. Mutual reductions are not necessarily actual inverse functions. The class-collapse characterization is a restatement of known complexity phenomena, not a new lower bound.
+- [Roadmap §7](ROADMAP.md#7-oracle-relative-capability-collapse-and-composable-computational-power-new-theoretical-priority) — capability transport, proof translations, structural obstructions and resource-sensitive security. Planned R-004, NR-006, R-005, FND-005 and background notes; all are research targets, not established new results.
+
+The aim is to understand which structural constraints preserve efficient realizability, where explicit capabilities remove an obstruction, and which quantitative witnesses transfer between ordinary reductions, proof systems and cryptographic primitives. We retain existing research tracks and the distinction between extensional mathematical existence and efficient uniform computation.
