@@ -125,3 +125,10 @@ Preserve failed approaches and corrections. Label assumptions, models and source
 | CN-009 (planned) | Categorical composable cryptography, simulation-based security and the distinctions between game reductions and UC | Farshim v2, Broadbent–Karvonen, Maurer–Renner |
 
 Highest next theoretical priority: R-004 and the permutation-oracle simulator example, with Q-O1–Q-O3 developed in parallel at the level of working definitions. No claim that a categorical reformulation resolves P versus NP, and no novelty claim until proof, comparison with prior art and independent review.
+
+
+### Oracle laboratory — EXP-001 completed (working benchmark, 2026-12-21)
+
+[EXP-001: Linear oracle capability lattice](experiments/EXP-001-linear-oracle-capabilities/README.md) now includes the exact structural criterion and proof, two independently implemented solvers, an analytic subspace-count cross-check, full CSV output, checksums, and regression tests. The finite model enumerates all 4,096 allowed-query regimes, crossing five query budgets (20,480 exact comparisons). Three queries suffice for 2,765 regimes; four for 780; precise recovery is impossible for 551. Among 312 full-rank four-form regimes, 96 need three queries and 216 need four. The scalable 3-versus-n basis pair shows that equal rank, size and unmarked matroid do not determine marked-target resource cost. This is a restricted query model, not a separation of standard complexity classes or a new hardness claim.
+
+Proposed follow-up: an independent referee should check the grade-b success formula, the exact decision-tree implementation, and aggregate coset/subspace proofs. Then separate the mathematical realization theorem into a numbered R note (provisional ID R-006; preserve R-004/R-005 as already assigned). EXP-002 should investigate target-marked structural equivalence and capability augmentation; EXP-003 should examine nonlinear or noisy access and potential adaptivity gaps. Keep Q-O1–Q-O5 and the affine laboratory active.
