@@ -56,3 +56,16 @@ A working draft is an argument to be checked, not a peer-reviewed result. A cand
 The research programme welcomes objections, corrections, alternative proofs, and concrete counterexamples. Failed approaches are valuable when they reveal exactly which assumptions or information were missing.
 
 The companion [Combinatorial Structure of Interacting Systems](https://github.com/kjrose/combinatorial-structure-of-interacting-systems) programme follows the same research convention: formulate a structural hypothesis, test it, preserve limitations and pursue what survives.
+
+
+## Specialist route: capability-relative complexity and categorical cryptography
+
+For readers interested in whether computational power can change the availability of morphisms, and whether that change produces measurable cryptographic equivalences:
+
+1. Start with [FND-001](foundations/FND-001-polynomial-time-reductions/README.md), especially the distinction between actual reductions and mutual reducibility. Read [NR-001](negative-results/NR-001-computable-monotones/README.md) and [NR-002](negative-results/NR-002-complementation-symmetry/README.md) for limitations of bare categorical invariants.
+2. Read the [oracle-relative capability-collapse research question](conjectures/oracle-relative-capability-collapse/README.md). The elementary loop benchmark gives a precise interpretation of collapsing and separating oracle worlds without asserting any new separation. Follow the literature links for Baker–Gill–Solovay, Babai–Moran, Shamir and Van Oosten; distinguish trusted oracle responses from untrusted prover strategies.
+3. Read [FND-002](foundations/FND-002-resource-graded-security-semantics/README.md), [NR-003](negative-results/NR-003-security-quantifiers/README.md), [R-003](results/R-003-resource-graded-modalities/README.md), and [NR-005](negative-results/NR-005-gluing-and-efficient-computation/README.md). These establish the need for explicit uniformity, resource bounds and realization witnesses. [NR-004](negative-results/NR-004-sparse-expansions/README.md) warns that seemingly minor added oracle relations may hide significant information.
+4. Read the [detailed categorical UC and oracle-relativity literature review](references/2026-12-21-categorical-uc-and-oracle-relativity.md), then Farshim et al. v2 (especially §§III, V and Appendix A), Broadbent–Karvonen §§4–5 and the concrete runtime/composability literature. Distinguish UC secure emulations from game-reduction witnesses.
+5. Follow the [new roadmap track](ROADMAP.md#7-oracle-relative-capability-collapse-and-composable-computational-power-new-theoretical-priority) for planned R-004, NR-006, R-005, FND-005, CN-006 and CN-009. These are planned review drafts, not established results.
+
+The long-term test is whether an independently motivated computational invariant or explicit translation predicts the existence or absence of a required morphism, rather than simply restating a hardness claim. A classical class collapse is a calibration example, not a new proof; the richer witnessed category must retain the resource cost of the corresponding transformations.
