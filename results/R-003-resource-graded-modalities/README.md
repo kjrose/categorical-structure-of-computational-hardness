@@ -15,7 +15,7 @@ Let C be a small category and c: Mor(C) → N satisfy c(id)=0 and c(g∘f) ≤ c
 For all nonnegative b,d and predicates p,q:
 
 1. Box_b(p) implies p (identity is admissible).
-2. p implies q pointwise only if Box_b(p) implies Box_b(q).
+2. If p implies q pointwise, then Box_b(p) implies Box_b(q).
 3. Box_b(p∧q) is equivalent to Box_b(p)∧Box_b(q); the same holds for arbitrary intersections of predicates, including the empty intersection.
 4. If b≤d, Box_d(p) implies Box_b(p).
 5. Box_{b+d}(p) implies Box_b(Box_d(p)).
@@ -47,6 +47,18 @@ Counterexample: two objects w,u with a single nonidentity arrow w→u of cost 2.
 ## Explanation and surviving results
 
 Resource-sensitive arrows have a graded composition law rather than ordinary idempotence. This is a small but necessary design constraint for any forcing-style theory of computational hardness: a resource restriction is a structural part of composition, not a subcategory obtained by naively deleting costly arrows. Caveat: once cost depends on input, random outcomes, or state, the required bounds and closure must be formalized explicitly.
+
+## Which comonad is present?
+
+**Elementary deduction.** Order predicates by inclusion, and order grades by reverse numerical order so a larger budget maps to a smaller budget. Each Box_b is a monotone endofunctor of the predicate poset. Proposition 1 gives natural comparisons
+
+    Box_0 → Id                 Box_(b+d) → Box_b ∘ Box_d.
+
+The budget inclusions give the action on grade arrows. These maps make the family an oplax monoidal functor to endofunctors under composition, using the graded-comonad convention. Naturality and the unit and associativity diagrams follow because parallel arrows in a poset agree. Neither invertibility of the comparisons nor a comonad on each fixed Box_b is required. Proposition 2 says exactly when the binary comparison is invertible. In the two-edge chain, the sublevel sets compose with addition even though a single budget fails positive introspection.
+
+**Established theorem from literature.** Game comonads instead have a comultiplication G_k → G_k G_k at a fixed logical index. For example, a play is sent to the history of its prefixes. An Ehrenfeucht–Fraïssé index bounds rounds, a modal index bounds depth, and k reusable pebbles do not cap the total length of a play. Coalgebra existence measures tree-depth, synchronization-tree height or treewidth with the conventions in [Jakl, Proposition 2.5.4](https://kam.mff.cuni.cz/~jaklt/files/habilitation.pdf). Distinguish those decompositions from strategies G_k A → B and from implementation costs.
+
+**Proposed experiment.** On unit-cost paths from a root, compare the endpoints of paths of length at most k with the endpoints of the depth-k modal unfolding. They coincide by construction. Now give a single edge cost two and set k = 1. Ordinary depth sees its endpoint and Box_1 cannot reach it. Any proposed comparison must explain this discrepancy. See the [fragment and resource comparison](../../references/2026-12-23-categorical-complexity-and-proof-capabilities.md).
 
 ## Open questions
 
