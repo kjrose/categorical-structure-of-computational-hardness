@@ -30,6 +30,12 @@ The degree preorder forgets individual algorithms and p-isomorphism type. Some p
 
 The first review identified the literature on p-isomorphism (Berman–Hartmanis), categorical multivalued/search reductions (Pauly), and the Dialectica shape of witness reductions (Blass). These are reading and provenance tasks before any priority claim.
 
+## A restricted comparison with an exact converse
+
+**Established theorem from literature.** For fixed finite copresheaf promise templates P = (A,B) and Q = (A′,B′), [Hadek, Jakl and Opršal](https://doi.org/10.4230/LIPIcs.LICS.2026.54), Lemma 4.3 and Theorems 4.1 and 5.1, characterize the existence of a gadget reduction P → Q by a natural transformation Ran_{A′} B′ → Ran_A B. The latter is sufficient for a log-space reduction because the instance construction is effective with bounded template data.
+
+**Elementary deduction.** [CN-005](../../course-notes/CN-005-csp-and-promise-csp/README.md) gives a log-space reduction for which a swap of binary inputs rules out the required natural transformation. Exactness depends on the chosen arrows. The comparison therefore answers a restricted version of the morphism-class question below. A promise problem needs designated yes and no sets and a map preserving both. Filling the promise gap arbitrarily would change the object.
+
 ## Open questions
 
 - Which properties of hom-structure recover useful information beyond mutual reducibility, independently of solving the problem?
