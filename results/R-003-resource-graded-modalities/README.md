@@ -48,6 +48,18 @@ Counterexample: two objects w,u with a single nonidentity arrow w→u of cost 2.
 
 Resource-sensitive arrows have a graded composition law rather than ordinary idempotence. This is a small but necessary design constraint for any forcing-style theory of computational hardness: a resource restriction is a structural part of composition, not a subcategory obtained by naively deleting costly arrows. Caveat: once cost depends on input, random outcomes, or state, the required bounds and closure must be formalized explicitly.
 
+## The left adjoint and a missing law
+
+**Elementary deduction.** On the same powerset define Reach_b(S) as the union of R_b(w) over w in S. Then
+
+    Reach_b(S) ⊆ P   iff   S ⊆ Box_b(P).
+
+Both sides say every endpoint from every w in S belongs to P. Thus Reach_b is left adjoint to Box_b for each b. Taking mates of Proposition 1 gives Reach_d ∘ Reach_b → Reach_(b+d). Its value on singletons recovers exactly the inclusion in Proposition 2. Consequently the two presentations have the same test for strictness.
+
+**Established definition and comparison.** [Binder, Corfield, Orchard and Rajani, §6, Definitions 6.1–6.6](https://arxiv.org/abs/2608.09635) already use a family of adjunctions for potential and cost. Their model asks more of the cost functor, including graded multiplication and a unit. Try interpreting cost by Box and potential by Reach with addition on budgets. On the two-edge chain a new arrow of cost two from w to a fresh endpoint z, with no other nonidentity arrows incident to z, makes the required multiplication fail. Take P to contain every object except z. Then w belongs to Box_1(Box_1(P)) but not to Box_2(P). The added arrow is indivisible at budgets (1,1). The original unit-edge path by itself would not witness this failure.
+
+Even if all budget splits are exact, the unit Id → Box_0 requires diagonal zero-cost reachability. Passing both tests supplies the indicated inequalities only. Checking strength and the rest of a model would be separate work. Neither the adjunction nor graded structure alone is a novelty claim.
+
 ## Which comonad is present?
 
 **Elementary deduction.** Order predicates by inclusion, and order grades by reverse numerical order so a larger budget maps to a smaller budget. Each Box_b is a monotone endofunctor of the predicate poset. Proposition 1 gives natural comparisons
