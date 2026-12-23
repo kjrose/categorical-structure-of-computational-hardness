@@ -1,6 +1,6 @@
 # Research Roadmap
 
-**Status:** Active working programme, updated 2026-12-21: the earlier review and affine verification are retained, and a literature-led topos/resource-semantics track is incorporated. All notes are working drafts, not claims of novelty or peer review.
+**Status:** Updated 2026-12-23. The affine laboratory and existing theoretical queue retain their priorities. Two working course notes now supply tests for reduction and proof translations. No novelty or peer review is claimed.
 
 ## 1. The question and its constraints
 
@@ -25,6 +25,8 @@ The numbering below replaces the provisional identifiers in the founding prospec
 | [R-003](results/R-003-resource-graded-modalities/README.md) | Graded necessity laws and failure of fixed-budget idempotence; elementary benchmark |
 | [NR-005](negative-results/NR-005-gluing-and-efficient-computation/README.md) | Extensional sections need not be efficiently realizable; oracle inversion benchmark |
 | [CN-001](course-notes/CN-001-forcing-and-computational-semantics/README.md) | Course note on forcing, sheaves and computational semantics |
+| [CN-005](course-notes/CN-005-csp-and-promise-csp/README.md) | Fixed-template reductions and a two-element counterexample to a converse |
+| [CN-006](course-notes/CN-006-relativization-and-proof-capabilities/README.md) | Proof translations under changes of oracle, witness and prover access |
 
 The preliminary [foundations memorandum](foundations/README.md) preserves the original motivation. The current numbered notes supersede its provisional plan as a current index.
 
@@ -63,7 +65,7 @@ These corrections are incorporated in the notes. The private review memoranda ar
 - **Q-M4:** Investigate computation over structured expansions of a generic cyclic group. The sparsity-only hypothesis fails (NR-004); consider resource-bounded, definable or operationally constrained expansions, and distinguish random from adversarially chosen relations.
 - **Q-M5:** Establish which interpretations between structures preserve the relevant resource bounds. No transfer to general polynomial-time algorithms without a bridging theorem.
 - **Q-F:** Compare behavioural equivariance, trace-level equivariance, pointer-only oracle interfaces and random-label models. Review existing generic-group models and their actual lower-bound proofs; naturality alone is not a lower bound.
-- **FND-003 (planned):** Logical interpretations, counting-width benchmarks, descriptive complexity and explicit resource models. Read game comonads and CSP polymorphism methods as examples of successful restricted obstructions.
+- **FND-003 (planned):** Calibrate logical interpretations and counting width against the game-comonad results in the December 23 review. Use CN-005 to distinguish an exact test for a restricted class of reductions from a sufficient condition in a larger class. State a separate cost bound for each instance translation.
 
 ### E. Topos semantics and resource-aware local-to-global obstructions (highest literature priority)
 
@@ -82,8 +84,8 @@ These corrections are incorporated in the notes. The private review memoranda ar
 | CN-002 | Worst-case inversion, honesty and standard one-wayness notions |
 | CN-003 | Average-case complexity, security games and concrete resource bounds |
 | CN-004 | Finite model theory, interpretations and descriptive complexity |
-| CN-005 | CSP and promise CSP, polymorphisms, minions and transfer theorems |
-| CN-006 | Relativization, natural proofs, algebrization and black-box barriers |
+| [CN-005](course-notes/CN-005-csp-and-promise-csp/README.md) | CSP and promise CSP, polymorphisms and the exact gadget criterion (working) |
+| [CN-006](course-notes/CN-006-relativization-and-proof-capabilities/README.md) | Relativization, algebrization and interactive proof models (working). Natural proofs and general black-box barriers remain planned. |
 | CN-007 | Boolean functions over finite fields, affine equivalence, Walsh transforms and reconstruction |
 
 Background notes should explain known mathematics rather than claim originality.
@@ -93,6 +95,8 @@ Background notes should explain known mathematics rather than claim originality.
 Useful verified starting points include Pauly on multivalued reductions, [Hadek–Jakl–Opršal on categorical CSP](https://arxiv.org/abs/2503.10353), [Krokhin et al. on topology and adjunction in promise CSP](https://arxiv.org/abs/2003.11351), and [Montgomery–Patranabis on monoid actions in cryptography](https://eprint.iacr.org/2024/236). Other leads include Blass, Basu–Isik, Broadbent–Karvonen, Bellare, Lehtonen, the concrete-security literature, and the generic-group and finite-model-theory literatures. Read originals and verify exact scope before asserting overlap or novelty.
 
 The [2026-12-21 literature audit](references/2026-12-21-topos-resource-semantics.md) adds a forward citation check and annotated priority list: Lambert; Hernández–Sánchez-Soto (direct citation); Farshim et al. v2; Broadbent–Karvonen; Felber–Hummes Flores–Rincon Galeana; Chanus–Mazza; Dal Lago–Giusti; Dal Lago–Hofmann; Basu–Isik. Only the first identified citing preprint is designated a direct citation; the others are related literature. Recheck the citation index and revisions when updating this track.
+
+The [23 December literature review](references/2026-12-23-categorical-complexity-and-proof-capabilities.md) checks the finite-template, game, resource and proof-system comparisons against primary sources. Treat ordered grades and logical resource indices as prior art. For NR-003 use Bellare’s common envelope with individual thresholds. For NR-005 record who supplies the compatible sections and how to select and evaluate one uniformly. Before proposing a new invariant, identify its reduction class and test what varies among presentations with identical observations.
 
 ## 6. Programme conventions
 
@@ -109,7 +113,7 @@ Preserve failed approaches and corrections. Label assumptions, models and source
 - [Working research question: oracle-relative capability collapse](conjectures/oracle-relative-capability-collapse/README.md). Defines relative reduction categories and a thin-category benchmark: a nontrivial language L is in P^O iff L is isomorphic to the fixed easy language {1} in the polynomial oracle many-one reducibility preorder. P^O = NP^O iff the full inclusion of nontrivial P^O languages into nontrivial NP^O languages is essentially surjective. In a separating oracle world a required reverse arrow is missing. This is a restatement/calibration of classical relativization, not an independent proof of separation. Preserve actual witnesses and overhead in richer categories: mutual reduction is not necessarily an isomorphism of functions.
 - **Q-O1:** Define capability-indexed, resource-transporting reduction witnesses and oracle substitution; compare with relative recursion on partial combinatory algebras.
 - **Q-O2:** Seek independently evaluable obstructions to the missing arrow in restricted oracle models; reproduce both BGS worlds and the forward-only versus inverse-oracle benchmark.
-- **Q-O3:** Formulate proof-system translations preserving completeness, soundness and resource budgets. Arthur–Merlin interaction with an untrusted prover is not the same as trusted oracle access. Reproduce the constant-round collapse and study IP = PSPACE and its nonrelativizing ingredient.
+- **Q-O3:** Require a proof translation to preserve completeness, soundness and resource bounds. Start with the CN-006 finite check on who observes each challenge. Then test the same proposed semantics against the ordinary-oracle BQP versus IP separation, the relativizing BQP inclusion in MIP and the QMA versus QCIP separation. Record the verifier, witness channel, prover views and oracle access separately. Reproducing the constant-round AM collapse remains a separate task.
 - **Q-O4:** Relate mutually witnessed resource-aware reductions and composable cryptographic equivalence without assuming an algebraic isomorphism preserves security.
 - **Q-O5:** Investigate graded oracle-adjunction/relative realizability and test relativization, algebrization and black-box limitations explicitly.
 
@@ -121,7 +125,7 @@ Preserve failed approaches and corrections. Label assumptions, models and source
 | NR-006 | Fixed-budget indistinguishability is not a congruence; random permutation context counterexample | R-004 setup, NR-005 |
 | R-005 | Oracle-relative simulator-complexity lower bound; compare forward-only with inverse access | NR-005, R-004, explicit shared oracle |
 | FND-005 (provisional) | Capability-indexed categories of witnessed reductions; exact transport laws and distinction from reduction degrees | FND-001/002, Q-O1/2, Van Oosten |
-| CN-006 (expanded existing scope) | Relativization, oracle access, AM/IP, natural proofs, algebrization and black-box barriers | BGS, Babai–Moran, Shamir, Aaronson–Wigderson |
+| CN-006 follow-up | Reproduce the AM round collapse. Extend the working note to natural proofs and black-box barriers as separate issues. | Babai–Moran, Shamir, Aaronson–Wigderson, CN-006 |
 | CN-009 (planned) | Categorical composable cryptography, simulation-based security and the distinctions between game reductions and UC | Farshim v2, Broadbent–Karvonen, Maurer–Renner |
 
 Highest next theoretical priority: R-004 and the permutation-oracle simulator example, with Q-O1–Q-O3 developed in parallel at the level of working definitions. No claim that a categorical reformulation resolves P versus NP, and no novelty claim until proof, comparison with prior art and independent review.
