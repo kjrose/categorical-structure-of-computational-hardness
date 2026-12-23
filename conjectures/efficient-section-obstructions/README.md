@@ -21,6 +21,16 @@ This is not yet a definition of an effective topos: site, representation, maps, 
 5. **Resource-aware covers:** can a coverage model respect composition of bounded execution costs (R-003) and the external quantification over fixed resource grades (NR-003)? Ordinary Grothendieck coverage and a fixed budget need not be closed under the same operations.
 6. **Probabilistic strategies:** can distributions, distinguishers, and simulator existence enter the construction while preserving adaptive strategy composition and advantage loss? Compare categorical UC, bounded linear logic, quantitative realizability, and resource theories.
 
+## A test with genuine overlaps
+
+**Established theorem from literature.** [Abramsky, Propositions 5.1–5.2](https://arxiv.org/abs/2206.12156) relates global sections to homomorphisms for k at least the maximum relation arity. Use the following elementary version with explicitly listed local assignments.
+
+**Elementary deduction.** Cover a graph by edges and singletons. On each edge choose a proper two-colouring, requiring equal colours on shared vertices. A three-vertex path has two compatible choices. A triangle has none, since two successive flips force the endpoints of the third edge to agree. Both have two local colourings on every edge. Local nonemptiness, existence of compatible data and access to such data are three distinct tests.
+
+For an evaluation problem, supply a compatible family and uniform access to an incident piece for each vertex, with a singleton for isolated vertices. [NR-005](../../negative-results/NR-005-gluing-and-efficient-computation/README.md) then bounds the cost of returning the assigned colour. If only the graph is given, producing the family remains a separate obligation. This is a set-cover example. It assumes no site of distributed runs.
+
+**Proposed experiment.** For paths and cycles with explicit vertex and edge lists, enumerate compatible edge families and global colourings independently. Compare counts and restriction maps. Then measure the number of local reads needed to evaluate a supplied section when an incidence index is present or absent. Fix the input ordering and charge index construction separately. For a distributed analogue, first identify the execution cut and causal restrictions of [Felber, Hummes Flores and Rincon Galeana, Theorem 20](https://arxiv.org/abs/2503.02556).
+
 ## Required benchmarks and falsification tests
 
 - An identity or explicitly efficiently invertible bijection: no obstruction to the obvious realization.
