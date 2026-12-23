@@ -33,6 +33,8 @@ The long-term ambition is to develop methods capable of informing the study of c
 - [Hash functions as morphisms](cryptographic-primitives/README.md) — the original motivation, probabilistic morphisms and security equivalence; begin here for the intuition.
 - [Research roadmap](ROADMAP.md) — the initial progression of questions, from definitions and benchmarks to candidate obstruction arguments.
 - [Reader's guide](READING-GUIDE.md) — a guided route through the project, to be adapted as notes appear.
+- **Required reading.** After [FND-001](foundations/FND-001-polynomial-time-reductions/README.md), work through [CN-005](course-notes/CN-005-csp-and-promise-csp/README.md). Reproduce the two-colouring check, then explain why the binary swap rules out a gadget.
+- [2024–2026 prior art and replication tests](references/2026-12-23-prior-art-and-replication-tests-2024-2026.md) — 26 comparisons, including what changes when a transformation must preserve witnesses, resource bounds or prover views.
 - [23 December literature review](references/2026-12-23-categorical-complexity-and-proof-capabilities.md) — what polymorphisms determine, which resources a game records, and when a proof translation survives oracle access. Includes a research triage and links to exact finite checks.
 - [Topos semantics and resource-aware cryptography — literature review (December 21, 2026)](references/2026-12-21-topos-resource-semantics.md) — forward citation audit, recent categorical cryptography, and new research questions.
 
