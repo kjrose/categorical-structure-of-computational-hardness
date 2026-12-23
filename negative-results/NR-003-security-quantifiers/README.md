@@ -8,9 +8,9 @@ A category of security games must represent advantage and resource bounds, not j
 
 ## Hypothesis
 
-For a total deterministic function family $f_n$ with finite domains and conventionally encoded security parameter, define the success probability of an inversion adversary $A$ as $\operatorname{Adv}_A(n)$, and let
+For a total deterministic function family $f_n$ with finite domains and conventionally encoded security parameter, define the success probability of an inversion adversary $A$ as $\mathrm{Adv}_A(n)$, and let
 
-$$I(n)=\sup_{A\in PPT}\operatorname{Adv}_A(n).$$
+$$I(n)=\sup_{A\in PPT}\mathrm{Adv}_A(n).$$
 
 Hypothesis: negligibility of $I$ is equivalent to standard asymptotic one-way security, which instead quantifies over each individual PPT adversary.
 
@@ -26,7 +26,7 @@ On machine models with an unbounded finite control, even a sufficiently generous
 
 For uniform adversaries, fix a global polynomial time bound $t$ and a constant description-length bound $s$ in a specified effective machine model. Define
 
-$$\varepsilon_{t,s}(n)=\max_{A:\ |A|\le s,\ A\text{ runs within }t\text{ globally}}\operatorname{Adv}_A(n),$$
+$$\varepsilon_{t,s}(n)=\max_{A:\ |A|\le s,\ A\text{ runs within }t\text{ globally}}\mathrm{Adv}_A(n),$$
 
 with the maximum of an empty set set to zero. For each fixed $s$ this is over a finite family of machines. If every uniform PPT adversary has negligible success, each such maximum is negligible. Conversely each adversary belongs to some such grade, so negligibility for every grade implies standard uniform security. A pointwise time-bound definition can instead use explicit clocking to guarantee global polynomial time.
 
@@ -40,6 +40,16 @@ Pointwise countable suprema do not descend to this quotient: the individual negl
 
 Finite sums, polynomial scaling, and fixed positive powers **including fixed roots** preserve negligibility. A polynomial number of terms requires a uniform negligible bound on the terms; index-dependent bounds alone are insufficient. Resource losses under composition must be explicitly tracked.
 
+## An eventual bound and the fibre test
+
+**Established theorem from literature.** [Mihir Bellare, A Note on Negligible Functions](https://doi.org/10.1007/s00145-002-0116-x), Definitions 2.5–2.6 and Theorem 3.2, proves that for a countable family of individually negligible functions there is a single negligible envelope δ such that
+
+    for every i there exists N_i such that for every n ≥ N_i, f_i(n) ≤ δ(n).
+
+The threshold can depend on i. The theorem applies to countably many finite uniform program descriptions. It does not supply a common threshold for all of them. For an uncountable family the countability argument needs additional justification, such as the countable majorization in Theorem 3.7. A polynomial-length hybrid still needs a bound applicable *at that parameter* to every term being summed.
+
+**Elementary deduction.** Observe a sequence of functions only through its sequence of classes modulo negligible differences. The all-zero sequence and f_i(n) = 1 if n = i and 0 otherwise have identical observations. In fact δ = 0 eventually dominates each f_i. Yet taking the pointwise supremum before passing to the quotient gives distinct classes, zero and one. Thus the operation fails the [fibre test](../../references/2026-12-23-categorical-complexity-and-proof-capabilities.md). The order-theoretic supremum of those identical zero classes is zero. This example needs no hypothesis about the existence of a secure primitive.
+
 ## Explanation and open questions
 
 Security is an asymptotic statement about a resource-indexed family, not a pointwise maximum over arbitrary efficient algorithms. A category of games should preserve these resource grades and the external quantification. We have not yet constructed or proved the axioms of an enriched category.
@@ -49,4 +59,4 @@ Security is an asymptotic statement about a resource-indexed family, not a point
 - Compare the proposed grading with concrete security and existing categorical composability work.
 - Extend to quantum and nonuniform adversaries only after their resource models are precise.
 
-**Prior art:** Bellare, *A Note on Negligible Functions*, Journal of Cryptology 15 (2002), 271–284 (verify exact scope); concrete-security literature; [Broadbent and Karvonen, Categorical composable cryptography](https://arxiv.org/abs/2208.13232). The underlying quantifier issue is not asserted to be novel.
+**Prior art:** Bellare, *A Note on Negligible Functions*, Journal of Cryptology 15 (2002), 271–284, Theorems 3.2 and 3.7; concrete-security literature; [Broadbent and Karvonen, Categorical composable cryptography](https://arxiv.org/abs/2208.13232). The underlying quantifier issue is not asserted to be novel.
