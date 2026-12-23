@@ -14,7 +14,7 @@ A capability-indexed family of computational categories, together with explicit 
 
 ## Formalization: a minimal relativized reduction model
 
-Fix a membership oracle O ⊆ {0,1}*, a fixed query-machine model, and standard uniform polynomial clocks including query construction. Define Red^O on languages over {0,1}*: a morphism L → M is a total uniform FP^O function f such that x ∈ L iff f(x) ∈ M. Composition is ordinary composition of functions. This follows the extensional definition in FND-001. If A ≤_T^p B, by a fixed polynomial-time oracle algorithm, every FP^A function is FP^B by query substitution. Consequently there is an identity-on-objects faithful functor Red^A → Red^B, generally not full. With explicitly witnessed grades, the substitution must also transport time, query count, query length and description bounds; this is a separate constructive obligation. On raw program presentations one must not assert strict functoriality without defining composition and equality of simulations.
+Fix a membership oracle O ⊆ `{0,1}*`, a fixed query-machine model, and standard uniform polynomial clocks including query construction. Define Red^O on languages over `{0,1}*`: a morphism L → M is a total uniform FP^O function f such that x ∈ L iff f(x) ∈ M. Composition is ordinary composition of functions. This follows the extensional definition in FND-001. If A ≤_T^p B, by a fixed polynomial-time oracle algorithm, every FP^A function is FP^B by query substitution. Consequently there is an identity-on-objects faithful functor Red^A → Red^B, generally not full. With explicitly witnessed grades, the substitution must also transport time, query count, query length and description bounds; this is a separate constructive obligation. On raw program presentations one must not assert strict functoriality without defining composition and equality of simulations.
 
 The capability preorder is polynomial-time Turing reducibility of oracles. Use either actual oracle presentations with their reducibility preorder, or equivalence classes after quotienting by mutual reducibility; fix variance (more access means more admissible arrows). Ordinary oracle access is different from an adversarial black box, inverse operation, nonuniform advice, prover interaction, or low-degree-extension oracle. Generalizing the index requires definitions of each capability and its translation witnesses.
 
@@ -55,6 +55,20 @@ The prover is not a truthful oracle. For a public-coin two-message AM verifier V
 Babai–Moran benchmark: constant-round AM collapses to AM(2). Shamir benchmark: IP = PSPACE, nonrelativizing in the usual oracle sense. A structure-preserving translation between proof systems would need to preserve acceptance/completeness/soundness and track verifier time, communication, randomness, rounds and permitted prover resources. A language-class equality alone provides no uniform translation of arbitrary proof descriptions nor a proof of categorical equivalence.
 
 We can therefore study a separate category (or indexed family) of proof protocol presentations with explicit translations; the relation to Red^O, and a common resource semantics with witnessed security reductions, are research questions. Do not silently treat an all-powerful untrusted prover as an always-correct decision oracle.
+
+## Q-O3 calibration after the December 23 review
+
+**Established theorems from literature, preprints.** Test the proposed translation on three signatures, with independent choices of separating oracle where appropriate.
+
+| Source → target | Ordinary oracle test | Data that must survive |
+| --- | --- | --- |
+| BQP → IP | [Bouland et al., Corollary 6.8](https://arxiv.org/abs/2609.25680v1) rules out all-oracle coverage | Coherent source queries, classical verifier queries and one unrestricted prover |
+| BQP → MIP | [Aaronson et al., Theorem 18](https://arxiv.org/abs/2604.11952v2) works for each oracle | Noncommunicating provers and their local views |
+| QMA → QCIP | [Cakan, Theorem 7](https://arxiv.org/abs/2610.03648v1) rules out all-oracle coverage | Quantum verification on both sides, a quantum witness versus polynomial classical interaction |
+
+**Elementary deduction.** A construction defined on every source verifier in every ordinary oracle world that preserves the language, the gap and target polynomial resources would imply containment in every such world. The first and third rows contradict that consequence. A functor on presentations need not satisfy the premise. A translation that adds extension-oracle access changes the target.
+
+**Proposed experiment.** Index the verifier, channels, initial state, visibility of messages and oracle types separately from numerical costs. Use [CN-006](../../course-notes/CN-006-relativization-and-proof-capabilities/README.md) to test the classical part. For a yes-input, identify an accepted target strategy. For a no-input, bound every legal target strategy. Test preservation under composition and charge both adapters. [EXP-001](../../experiments/EXP-001-linear-oracle-capabilities/README.md) has a trusted answer function and no untrusted strategy. It tests query cost only. No result for R-004, NR-006 or R-005 follows from these class comparisons.
 
 ## Surviving results and research programme
 
