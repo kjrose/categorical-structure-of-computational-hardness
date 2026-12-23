@@ -33,6 +33,7 @@ The long-term ambition is to develop methods capable of informing the study of c
 - [Hash functions as morphisms](cryptographic-primitives/README.md) — the original motivation, probabilistic morphisms and security equivalence; begin here for the intuition.
 - [Research roadmap](ROADMAP.md) — the initial progression of questions, from definitions and benchmarks to candidate obstruction arguments.
 - [Reader's guide](READING-GUIDE.md) — a guided route through the project, to be adapted as notes appear.
+- [23 December literature review](references/2026-12-23-categorical-complexity-and-proof-capabilities.md) — what polymorphisms determine, which resources a game records, and when a proof translation survives oracle access. Includes a research triage and links to exact finite checks.
 - [Topos semantics and resource-aware cryptography — literature review (December 21, 2026)](references/2026-12-21-topos-resource-semantics.md) — forward citation audit, recent categorical cryptography, and new research questions.
 
 The planned structure follows the companion programme, [Combinatorial Structure of Interacting Systems](https://github.com/kjrose/combinatorial-structure-of-interacting-systems).
@@ -52,7 +53,7 @@ The planned structure follows the companion programme, [Combinatorial Structure 
 
 ## Current working research notes
 
-These notes incorporate the two initial research reviews, subsequent independent checks, and the December 21 literature-led topos/resource-semantics extension. All are working drafts; elementary deductions, established benchmarks and computational results are distinguished from unresolved questions and claims of novelty.
+The December 21 and 23 reviews distinguish established results, elementary deductions, finite computations and open questions. The notes remain working drafts.
 
 | Note | Focus | Status |
 | --- | --- | --- |
@@ -67,6 +68,10 @@ These notes incorporate the two initial research reviews, subsequent independent
 | [FND-002](foundations/FND-002-resource-graded-security-semantics/README.md) | Resource-graded security semantics and witnessed reductions | Working foundation; elementary security transfer |
 | [R-003](results/R-003-resource-graded-modalities/README.md) | Graded necessity and resource-aware composition | Working draft; deterministic benchmark |
 | [NR-005](negative-results/NR-005-gluing-and-efficient-computation/README.md) | Extensional gluing does not imply efficient computation | Working draft; oracle-query benchmark |
+| [CN-005](course-notes/CN-005-csp-and-promise-csp/README.md) | What polymorphisms determine about gadget reductions | Working course note with a two-element counterexample for a broader reduction class |
+| [CN-006](course-notes/CN-006-relativization-and-proof-capabilities/README.md) | Oracle access, interaction and proof translations | Working course note with an exhaustive finite test of prover information |
+
+A useful test for an invariant is to hold its value fixed and vary the presentation. CN-005 first specifies exactly which reductions its comparison detects. CN-006 changes which participants can see the challenge. NR-003 and NR-005 ask whether taking a supremum and evaluating a section survive the loss of information.
 
 The affine laboratory currently distinguishes all 382 five-variable input-affine classes by their hyperplane-restriction profiles (350 period-free classes). This is a finite computational result, not a proof of the general reconstruction conjecture. The verification program is included with R-002.
 
@@ -86,7 +91,7 @@ Substantive papers should eventually include self-contained LaTeX source, a comp
 
 ## Status
 
-Active research programme; eleven numbered working notes, including a course note, an initial computational result, a literature audit and provisional research directions. No cryptographic hardness assumption is asserted as proved or disproved. Corrections, alternative proofs and counterexamples are welcome through GitHub issues.
+The programme has thirteen working notes, including three course notes, plus EXP-001 and the literature reviews. No cryptographic hardness assumption is asserted as proved or disproved. Corrections, alternative proofs and counterexamples are welcome through GitHub issues.
 
 Please cite individual notes and their specific revisions or tagged releases. Formal licensing is pending.
 
