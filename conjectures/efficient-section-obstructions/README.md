@@ -21,6 +21,14 @@ This is not yet a definition of an effective topos: site, representation, maps, 
 5. **Resource-aware covers:** can a coverage model respect composition of bounded execution costs (R-003) and the external quantification over fixed resource grades (NR-003)? Ordinary Grothendieck coverage and a fixed budget need not be closed under the same operations.
 6. **Probabilistic strategies:** can distributions, distinguishers, and simulator existence enter the construction while preserving adaptive strategy composition and advantage loss? Compare categorical UC, bounded linear logic, quantitative realizability, and resource theories.
 
+## Modal existence and uniform access
+
+**Established theorem from literature.** Danel Ahman and Andrej Bauer, [Sheaves as Oracle Computations](https://doi.org/10.4230/LIPIcs.FSCD.2026.1), Theorems 4.20–4.22, already give a comparison between equifoliate oracle trees and sheafification. Their map preserves the represented value. Surjectivity is modal. Moving the existence of a representing tree outside that modality or requiring one algorithm to produce a tree of bounded size for every input is an additional step. The set-cover evaluator in NR-005 assumes the selector and a uniform local evaluator explicitly.
+
+**Elementary deduction in the external finite model only.** A leaf labelled a and a binary query with both leaves labelled a return the same value for every response. As presented, their worst-case depths are zero and one. The constant output admits a zero-query realization in both cases. This distinguishes the cost of a given representative from the optimum for the value. It gives no lower bound on the latter.
+
+**Proposed experiment.** Fix a finite, explicitly encoded family of legal views. Give each input a nonempty list of permitted representatives, each with an evaluation cost. First test whether one can choose within budget on each list. Then require that choices commute with the specified relabellings. A symmetry of an input must fix its chosen representative. Two tied representatives exchanged by that symmetry already separate pointwise existence from an equivariant choice. Finally specify what index is available to a uniform selector and charge its construction. An absence of equivariant choice does not rule out an efficient algorithm using a fixed ordering. Compare [items 09 and 11 of the prior-art review](../../references/2026-12-23-prior-art-and-replication-tests-2024-2026.md).
+
 ## A test with genuine overlaps
 
 **Established theorem from literature.** [Abramsky, Propositions 5.1–5.2](https://arxiv.org/abs/2206.12156) relates global sections to homomorphisms for k at least the maximum relation arity. Use the following elementary version with explicitly listed local assignments.
