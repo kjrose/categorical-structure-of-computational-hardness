@@ -24,12 +24,18 @@ This is external deterministic reachability semantics. It is neither a probabili
 
 To internalize this construction, first specify an ambient base (e.g. a category of cost-labelled histories), variance and a predicate doctrine. Future executions are cosieves in C, or sieves in C^op. An ordinary Grothendieck topology on either category is not supplied merely by the existence of a budget. A bounded continuation relation may fail closure under composition and therefore cannot be substituted for the full Kripke accessibility relation.
 
+### Prior art and scope of the grades
+
+**Elementary deduction from an established definition.** Set C_b(x,y) = {f in C(x,y) with c(f) ≤ b}. Inclusion for b ≤ d supplies weakening, identities lie at 0 and composition takes grades b,d to b+d. Both ways of weakening and composing have the same underlying composite. This is a special case of [Gaboardi, Katsumata, Orchard and Sato, Definition 1](https://doi.org/10.1007/978-3-030-72019-3_9). A single cost per arrow forgets which implementation attains a bound. Distinguish those implementations in the arrows if their identities matter.
+
+Fix the rules of observation before introducing a grade. The message channel, party views, initial correlations, oracle interface and uniformity convention determine which strategies are legal. Bounds on rounds, communication and calls can then vary. An adapter between interfaces needs a proof that its strategies obey the target rules. [CN-006](../../course-notes/CN-006-relativization-and-proof-capabilities/README.md) shows how changing only the visible history can invalidate soundness.
+
 ## Formalization II: games and adversary grades
 
 Fix a uniform randomized machine model with an explicit description encoding, a security parameter n, distributions, oracle access, and a bounded nonnegative success or distinguishing advantage Adv^G_A(n) in [0,1] for each game G. Write b=(t,s,...) for a globally enforced polynomial clock t and finite description-length bound s, with other resources fixed or similarly graded. A_b is the family of eligible machines in that grade. Define
 
 $$
-\varepsilon^G_b(n)=\max_{A\in A_b}\operatorname{Adv}^G_A(n),
+\varepsilon^G_b(n)=\max_{A\in A_b}\mathrm{Adv}^G_A(n),
 $$
 
 with empty maximum zero. Include the cost of parsing/accessing descriptions in the chosen machine model, and enforce clocks for all randomness and inputs of the specified lengths. For fixed s the eligible family is finite; the definition is mathematical and is not asserted to be efficiently computable. The grade poset is directed under enlargement (choose a dominating polynomial and larger description bound). Each PPT machine belongs to some fixed grade when the encodings and clocks are chosen consistently.
@@ -41,7 +47,7 @@ By NR-003, standard uniform asymptotic security is equivalent to: for every fixe
 Orient reductions G → H so an adversary against G is transformed into an adversary against H, and security of H implies security of G. A *witnessed* reduction comprises an explicit uniform transformation T on adversaries, a monotone grade transformer phi, and nonnegative loss functions a(n), delta(n), with a polynomially bounded and delta negligible. Require T(A_b) contained in A_phi(b) and, for every A in A_b and every n,
 
 $$
-\operatorname{Adv}^G_A(n)\le a(n)\operatorname{Adv}^H_{T(A)}(n)+\delta(n).
+\mathrm{Adv}^G_A(n)\le a(n)\mathrm{Adv}^H_{T(A)}(n)+\delta(n).
 $$
 
 The transformed adversary must implement the specified experiment, retain distributional and oracle assumptions and meet the target grade; the displayed inequality is a proof obligation, not the definition of a successful algorithm. The bound implies epsilon^G_b ≤ a epsilon^H_phi(b)+delta; a grade-dependent loss is permitted in a later version if it remains suitably bounded for each fixed source grade.
@@ -55,6 +61,10 @@ The transformed adversary must implement the specified experiment, retain distri
 The cost-graded execution semantics preserves budget expenditure; the game-grade semantics preserves security quantifiers. They must not be collapsed into a single pointwise maximum. Distinguish the category of executions within a game from the category of reductions between games. The former motivates the graded modality; the latter transfers advantage bounds. A bridge relating them is an open construction.
 
 We have not established that a suitable full topos, probability monad, enrichment or internal language exists for PPT computation. Ordinary topos semantics quantifies over categorical arrows, which need not be computable; a model claiming otherwise must state and prove a realizability or resource-soundness theorem.
+
+### Boundary with simulation-based security
+
+**Established theorem from literature.** [Farshim et al., v2](https://arxiv.org/abs/2608.04521v2), Definitions III.3 and III.5 and Theorems III.8 and III.12–13, assume composition-compatible indistinguishability and require a simulator for each adversary that works across the allowed environments. [Broadbent and Karvonen](https://arxiv.org/abs/2208.13232), Theorems 4.6 and 5.9, already supply monoidal closure for the stated attack models. The witness tuple above transfers a game inequality. It does not itself furnish a simulator, closure under tensor, or a runtime bound for a network of reactive machines. R-004 must specify which contexts preserve admissibility and what they cost. See the [comparison](../../references/2026-12-23-categorical-complexity-and-proof-capabilities.md).
 
 ## Open questions
 
